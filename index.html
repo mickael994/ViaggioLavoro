@@ -1,9 +1,10 @@
 <!DOCTYPE html><html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Turni Auto">
-<meta name="theme-color" content="#00ffba">
+<meta name="theme-color" content="#008f7a">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
@@ -13,133 +14,165 @@
 <link rel="manifest" href="./manifest.json">
 <title>Turni Auto</title>
 <style>
-:root{--bg:#f4f7ff;--card:#fff;--tx:#17243c;--mut:#71809b;--ac:#00ffba;--ac2:#0072ff;--line:#e4ebf7;--sh:0 8px 24px rgba(0,114,255,.13);--tod:#effff9;--danger:#ef4444;--guest:#64748b}
-@media(prefers-color-scheme:dark){:root{--bg:#101827;--card:#192337;--tx:#edf5ff;--mut:#9badc7;--line:#29364d;--sh:0 8px 24px rgba(0,0,0,.34);--tod:#163a39}}
+:root{--bg:#f4f7ff;--card:#fff;--tx:#17243c;--mut:#64748b;--ac:#00a88f;--ac2:#0066e6;--line:#e2e8f4;--sh:0 8px 24px rgba(0,102,230,.12);--tod:#e8fbf7;--danger:#dc2626;--warn:#d97706;--ok:#059669;--guest:#64748b;--warn-bg:#fffbeb;--warn-bd:#fde68a}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#182235;--tx:#edf5ff;--mut:#94a7c4;--line:#29364d;--sh:0 8px 24px rgba(0,0,0,.36);--tod:#133835;--warn-bg:#2a2211;--warn-bd:#6b4f15}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font:16px/1.35 -apple-system,"SF Pro Rounded",system-ui,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:calc(96px + env(safe-area-inset-bottom));min-height:100dvh;overflow-x:hidden}
+body{margin:0;font:16px/1.35 -apple-system,"SF Pro Rounded",system-ui,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:calc(98px + env(safe-area-inset-bottom));min-height:100dvh;overflow-x:hidden}
 .wrap{max-width:760px;margin:0 auto;padding:0 clamp(10px,3vw,20px)}
-.hero{background:linear-gradient(90deg,var(--ac) 0%,var(--ac2) 100%);color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 0 26px;border-radius:0 0 28px 28px;margin-bottom:16px;box-shadow:var(--sh)}
-.hero h1{margin:0;font-size:clamp(24px,5vw,32px);font-weight:800;letter-spacing:-.5px}
+.hero{background:linear-gradient(100deg,var(--ac) 0%,var(--ac2) 100%);color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 0 24px;border-radius:0 0 28px 28px;margin-bottom:14px;box-shadow:var(--sh)}
+.hero h1{margin:0;font-size:clamp(23px,5vw,31px);font-weight:800;letter-spacing:-.5px;text-shadow:0 1px 2px rgba(0,0,0,.15)}
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.pill{background:rgba(255,255,255,.22);color:#fff;border:0;border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;backdrop-filter:blur(8px)}
-.today{margin-top:14px;background:rgba(255,255,255,.2);border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:12px}
-.today small{display:block;opacity:.88;font-size:12px;text-transform:uppercase;letter-spacing:.6px}.today b{font-size:20px}
-.app-logo{width:64px;height:64px;border-radius:18px;display:block;flex:none;object-fit:cover;background:rgba(255,255,255,.18);box-shadow:0 5px 16px rgba(0,0,0,.22)}
-.av{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--s,40px);height:var(--s,40px);border-radius:50%;color:#fff;font-weight:800;font-size:calc(var(--s,40px)*.45);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.pill{background:rgba(0,0,0,.18);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px);white-space:nowrap}
+.pill:active{transform:scale(.97)}
+.today{margin-top:14px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.today small{display:block;opacity:.92;font-size:12px;text-transform:uppercase;letter-spacing:.5px}.today b{font-size:20px}
+.app-logo{width:60px;height:60px;border-radius:16px;display:block;flex:none;object-fit:cover;background:rgba(255,255,255,.18);box-shadow:0 5px 16px rgba(0,0,0,.22)}
+.av{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--s,40px);height:var(--s,40px);border-radius:50%;color:#fff;font-weight:800;font-size:calc(var(--s,40px)*.44);box-shadow:0 2px 6px rgba(0,0,0,.18);text-shadow:0 1px 2px rgba(0,0,0,.22)}
 .av.g{border:2px dashed rgba(255,255,255,.9)}
 .mh{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin:18px 6px 8px}
 .wk{background:var(--card);border-radius:20px;margin-bottom:10px;box-shadow:var(--sh);overflow:hidden;border:2px solid transparent}
 .wk.cur{border-color:var(--ac2)}
 .wh{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:inherit;font:inherit;padding:14px 16px;text-align:left;cursor:pointer}
-.wt{flex:1;min-width:0}.wt b{display:block}.wt small{color:var(--mut)}
+.wt{flex:1;min-width:0}.wt b{display:block}.wt small{color:var(--mut);font-size:13px}
 .mini{display:flex}.mini .av{--s:24px;margin-left:-6px;border:2px solid var(--card);box-shadow:none}.mini .av:first-child{margin-left:0}
 .wk.open>.wh .mini{display:none}
-.chev{width:22px;height:22px;flex:none;color:var(--ac2);transition:transform .3s}.wk.open>.wh .chev{transform:rotate(180deg)}
-.wb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}.wk.open>.wb{grid-template-rows:1fr}.wi{overflow:hidden}
+.chev{width:22px;height:22px;flex:none;color:var(--ac2);transition:transform .28s}.wk.open>.wh .chev{transform:rotate(180deg)}
+.wb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}.wk.open>.wb{grid-template-rows:1fr}.wi{overflow:hidden}
+.wf{display:flex;justify-content:flex-end;padding:8px 14px 12px;border-top:1px solid var(--line)}
+.wbtn{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.wbtn:active{transform:scale(.97)}
 .pg{background:transparent;box-shadow:none;border:2px dashed var(--line)}
 .pgi{padding:0 8px 8px}.pgi .wk{box-shadow:none;border:1px solid var(--line)}
-.dr{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);cursor:pointer}
+.dr{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:12px 16px;border-top:1px solid var(--line);cursor:pointer}
 .dr:active{background:var(--line)}.dr.t{background:var(--tod)}
-.dr.pa .dd,.dr.pa .dn>b,.dr.pa .av{opacity:.65}
+.dr.pa .dd,.dr.pa .dn>b,.dr.pa .av{opacity:.68}
 .dd{width:42px;text-align:center;flex:none}.dd small{display:block;color:var(--mut);text-transform:uppercase;font-size:11px;font-weight:800}.dd b{font-size:20px}
 .dn{flex:1;min-width:0}.dn b{font-size:17px}
-.bd{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle;color:#fff}
-.bd.o{background:var(--guest)}.bd.e{background:var(--danger)}.bd.t{background:var(--ac2)}
-.nt{color:var(--mut);font-size:13px;margin-top:3px;overflow-wrap:anywhere;border-left:3px solid var(--ac2);padding-left:8px}
+.bd{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;margin-left:5px;vertical-align:middle;color:#fff}
+.bd.o{background:var(--guest)}.bd.e{background:var(--danger)}.bd.t{background:var(--ac2)}.bd.w{background:var(--warn)}.bd.k{background:var(--ok)}
+.sub-info{font-size:12px;color:var(--mut);margin-top:2px}
+.nt{color:var(--mut);font-size:13px;margin-top:4px;overflow-wrap:anywhere;border-left:3px solid var(--ac2);padding-left:8px}
+.debt-box{background:var(--warn-bg);border:1.5px solid var(--warn-bd);border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.debt-box h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--warn)}
+.debt-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--warn-bd)}.debt-item:first-of-type{border-top:0;padding-top:2px}
+.debt-item .di{flex:1;min-width:0;font-size:14px}.debt-item .di small{display:block;color:var(--mut);font-size:12px}
 .card{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--sh);margin-bottom:14px;min-width:0}
 .card h3{margin:0 0 10px;font-size:15px}
 .ttl{font-size:clamp(24px,5vw,30px);font-weight:800;margin:calc(env(safe-area-inset-top) + 18px) 4px 14px;letter-spacing:-.4px}
-input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);width:100%;max-width:100%;min-width:0;padding:13px 14px;margin:6px 0;border:2px solid var(--line);border-radius:14px;outline:none}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);width:100%;max-width:100%;min-width:0;padding:12px 14px;margin:6px 0;border:2px solid var(--line);border-radius:14px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--ac2)}
-input[type="date"]{display:block;min-width:0;width:100%;max-width:100%;height:52px;appearance:none;-webkit-appearance:none;font-size:16px;padding:10px 12px}
-.b{display:block;width:100%;font:inherit;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--ac) 0%,var(--ac2) 100%);border:0;border-radius:14px;padding:14px;margin:8px 0;cursor:pointer}
-.b.s{background:var(--line);color:var(--tx)}.b.x{background:var(--danger)}.b:active{transform:scale(.98)}
+input[type="date"]{display:block;min-width:0;width:100%;max-width:100%;height:50px;appearance:none;-webkit-appearance:none;font-size:16px;padding:10px 12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lbl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-top:8px}
+.b{display:block;width:100%;font:inherit;font-weight:800;color:#fff;background:linear-gradient(100deg,var(--ac) 0%,var(--ac2) 100%);border:0;border-radius:14px;padding:13px 14px;margin:7px 0;cursor:pointer;text-shadow:0 1px 1px rgba(0,0,0,.12)}
+.b.s{background:var(--line);color:var(--tx);text-shadow:none}.b.x{background:var(--danger)}.b.w{background:var(--warn)}.b.k{background:var(--ok)}
+.b.smbtn{width:auto;display:inline-block;padding:7px 12px;font-size:12px;margin:0;border-radius:10px}
+.b:active{transform:scale(.98)}
 .sm{font-size:13px;color:var(--mut)}
-.nm{display:flex;align-items:center;gap:10px;margin:8px 0;min-width:0}.nm input[type=text],.nm input:not([type]){flex:1;min-width:0;margin:0}.nm b{flex:1;min-width:0}
-.sw{width:44px;height:44px;border-radius:14px;overflow:hidden;position:relative;flex:none;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--line)}
-.sw input{position:absolute;inset:-10px;width:70px;height:70px;opacity:0;margin:0;padding:0;border:0}
-.step{display:flex;align-items:center;gap:10px;margin-bottom:12px}.step i{font-style:normal;width:28px;height:28px;border-radius:50%;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.nm{display:flex;align-items:center;gap:8px;margin:8px 0;min-width:0}.nm input[type=text],.nm input:not([type]){flex:1;min-width:0;margin:0}.nm b{flex:1;min-width:0}
+.icb{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font-weight:800;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0}
+.icb:disabled{opacity:.35;cursor:default}
+.icb.del{color:var(--danger);border-color:rgba(220,38,38,.3)}
+.sw{width:42px;height:42px;border-radius:13px;overflow:hidden;position:relative;flex:none;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--line);cursor:pointer}
+.sw input{position:absolute;inset:-10px;width:70px;height:70px;opacity:0;margin:0;padding:0;border:0;cursor:pointer}
+.step{display:flex;align-items:center;gap:10px;margin-bottom:12px}.step i{font-style:normal;width:28px;height:28px;border-radius:50%;background:linear-gradient(100deg,var(--ac),var(--ac2));color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
 .step b{font-size:17px}
-.seg{display:flex;background:var(--bg);border-radius:16px;padding:4px;gap:4px}
-.seg button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-weight:800;font-size:20px;padding:12px 0;border-radius:12px}
-.seg button.on{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;box-shadow:0 4px 12px rgba(0,114,255,.35)}
-.ord{display:flex;align-items:center;flex-wrap:wrap;gap:6px 4px;margin-top:6px}.ord .it{display:flex;align-items:center;gap:6px}.ord .it small{font-weight:700;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ord .ar{color:var(--mut);font-size:18px;margin:0 2px}
+.seg{display:flex;background:var(--bg);border-radius:14px;padding:4px;gap:4px;margin:8px 0}
+.seg button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-weight:800;font-size:16px;padding:10px 4px;border-radius:10px;cursor:pointer}
+.seg.smseg button{font-size:13px;padding:8px 4px}
+.seg button.on{background:linear-gradient(100deg,var(--ac),var(--ac2));color:#fff;box-shadow:0 3px 10px rgba(0,102,230,.3)}
+.ord{display:flex;align-items:center;flex-wrap:wrap;gap:6px 4px;margin-top:6px}.ord .it{display:flex;align-items:center;gap:6px}.ord .it small{font-weight:700;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ord .ar{color:var(--mut);font-size:18px;margin:0 2px}
 .logo{display:flex;align-items:center;gap:14px}
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}.tile{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--sh)}
-.tile b{display:block;font-size:30px;font-weight:800;line-height:1;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}.tile small{color:var(--mut);font-size:12px;font-weight:700}
+.tile b{display:block;font-size:28px;font-weight:800;line-height:1.05;background:linear-gradient(100deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}.tile small{color:var(--mut);font-size:12px;font-weight:700}
 @media(min-width:600px){.tiles{grid-template-columns:repeat(4,1fr)}}
 .sbox{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center}.donut{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}.donut>div{width:96px;height:96px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}.donut b{font-size:26px;font-weight:800;line-height:1}.donut small{color:var(--mut);font-size:12px}.rk{flex:1;min-width:230px}
-.srow{margin:12px 0}.srow .l{display:flex;align-items:center;gap:10px}.srow .l b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srow .l span{font-weight:800;font-size:18px}.srow .l em{font-style:normal;color:var(--mut);font-size:13px;width:42px;text-align:right}.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;border-radius:99px;transition:width .5s}.nx{font-size:12px;color:var(--mut);margin-top:4px}.empty{text-align:center;color:var(--mut);padding:18px 8px;font-size:14px}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(92%,460px);display:flex;background:var(--card);border-radius:24px;box-shadow:0 8px 30px rgba(0,114,255,.28);padding:6px;border:1px solid var(--line);z-index:5}
-nav button{flex:1;background:none;border:0;border-radius:18px;padding:8px 4px;font:inherit;font-size:12px;font-weight:700;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px}nav svg{width:22px;height:22px}nav button.on{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff}
-dialog{border:0;border-radius:26px 26px 0 0;padding:20px;width:100%;max-width:560px;margin:auto auto 0;background:var(--card);color:var(--tx);max-height:92dvh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}dialog::backdrop{background:rgba(10,20,40,.55);backdrop-filter:blur(3px)}
+.srow{margin:12px 0}.srow .l{display:flex;align-items:center;gap:8px}.srow .l b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srow .l span{font-weight:800;font-size:17px}.srow .l em{font-style:normal;color:var(--mut);font-size:12px;width:38px;text-align:right}
+.delta{font-size:11px;font-weight:800;padding:2px 6px;border-radius:99px}.delta.p{background:rgba(5,150,105,.16);color:var(--ok)}.delta.m{background:rgba(220,38,38,.15);color:var(--danger)}.delta.z{background:var(--line);color:var(--mut)}
+.bar{height:9px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;border-radius:99px;transition:width .4s}.nx{font-size:12px;color:var(--mut);margin-top:4px}.empty{text-align:center;color:var(--mut);padding:18px 8px;font-size:14px}
+.chip-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:13px;font-weight:600}.chip button{background:none;border:0;color:var(--ac2);font-weight:800;cursor:pointer;padding:0;font-size:12px}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(92%,460px);display:flex;background:var(--card);border-radius:24px;box-shadow:0 8px 30px rgba(0,102,230,.24);padding:6px;border:1px solid var(--line);z-index:5}
+nav button{flex:1;background:none;border:0;border-radius:18px;padding:8px 4px;font:inherit;font-size:12px;font-weight:700;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}nav svg{width:22px;height:22px}nav button.on{background:linear-gradient(100deg,var(--ac),var(--ac2));color:#fff}
+dialog{border:0;border-radius:26px 26px 0 0;padding:0;width:100%;max-width:560px;margin:auto auto 0;background:var(--card);color:var(--tx);max-height:92dvh;overflow:hidden}
+dialog::backdrop{background:rgba(10,20,40,.58);backdrop-filter:blur(3px)}
+.dlg-in{padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom));max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(84px + env(safe-area-inset-bottom));background:#111827;color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(min-width:600px){dialog{margin:auto;border-radius:26px}.dr{padding:14px 20px}.wh{padding:16px 20px}}
 @media(max-width:360px){.dd{width:36px}.dn b{font-size:15px}.bd{margin-left:4px}.donut{width:130px;height:130px}.donut>div{width:82px;height:82px}}
 </style></head><body>
 <div id="app"></div>
 <input type="file" id="imf" accept=".json,application/json" style="display:none" onchange="imp(this)">
 <nav id="nav" style="display:none"></nav>
-<dialog id="dlg"></dialog>
+<dialog id="dlg"><div class="dlg-in" id="dlgi"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const BASE=new URL('.',location.href).pathname;
-
-const KEY='turniAuto3',KEEP=60,APP_VERSION='v18';
-const PAL=['#ef4444','#3b82f6','#10b981','#f59e0b','#8b5cf6'],GC='#64748b';
+const KEY='turniAuto3',KEEP=60,APP_VERSION='1.02',SCHEMA_V=20,GUEST_KEY='__GUESTS__';
+const PAL=['#ef4444','#3b82f6','#10b981','#f59e0b','#8b5cf6','#ec4899','#14b8a6','#f97316'],GC='#64748b';
 const $=id=>document.getElementById(id);
+const ISO_RE=/^\d{4}-\d{2}-\d{2}$/,HEX_RE=/^#[0-9a-f]{6}$/i;
 
 let S=null;
-try{
- S=JSON.parse(localStorage.getItem(KEY)||'null');
-}catch(e){
- console.error('Errore lettura dati salvati:',e);
- S=null;
-}
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){console.error('Errore lettura dati:',e);S=null}
 
-let tab='c',openW=new Set(),initOpen=0,showPast=false,setupN=4,SV={n:[],c:[]};
+let tab='c',statRange='all',openW=new Set(),initOpen=0,showPast=false,setupN=4,SV={n:[],c:[]},lastDay='';
+let toastTimer=null,easterCache={};
+let NC={names:[],colors:[]}; // state for "Nuovo calendario da una data"
 
-const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const dt=s=>new Date(s+'T12:00:00');
+const isIso=s=>typeof s==='string'&&ISO_RE.test(s)&&!Number.isNaN(dt(s).getTime());
 const todayS=()=>iso(new Date());
-const esc=s=>String(s||'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeCol=(c,fb=GC)=>typeof c==='string'&&HEX_RE.test(c)?c:fb;
 const ini=n=>((n||'').trim().charAt(0).toUpperCase())||'?';
+const uid=p=>p+'_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6);
 
 const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 const IC={c:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',s:'<path d="M5 20V10M12 20V4M19 20v-7"/>',i:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'};
 
+function toast(msg){
+ const el=$('toast');if(!el)return;
+ el.textContent=msg;el.classList.add('on');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.classList.remove('on'),2600);
+}
+
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(S));return true}
+ catch(e){console.error('Errore salvataggio:',e);toast('Impossibile salvare in memoria locale');return false}
+}
+
 function appLogo(){
- return `<img class="app-logo" src="${BASE}icon-512.png" alt="Turni Auto" onerror="this.remove()">`;
+ return `<img class="app-logo" src="./icon-512.png" alt="Turni Auto" onerror="this.remove()">`;
 }
 
-function ensure(){
- if(!S)return;
- S.names=S.names||[];
- S.colors=S.colors||{};
- S.notes=S.notes||{};
- S.extra=S.extra||[];
- S.absences=S.absences||[];
- S.overrides=S.overrides||{};
- S.removed=S.removed||[];
- S.since=S.since||S.start||todayS();
- S.start=S.start||todayS();
- S.names.forEach((n,i)=>{if(!S.colors[n])S.colors[n]=PAL[i%PAL.length]});
+function col(n,g){
+ if(g)return GC;
+ return safeCol(S&&S.colors&&S.colors[n],GC);
 }
 
-const col=(n,g)=>(!g&&S&&S.colors&&S.colors[n])||GC;
-const av=(n,g,s)=>`<span class="av ${g?'g':''}" style="--s:${s||40}px;background:${col(n,g)}">${esc(ini(n))}</span>`;
+function av(n,g,s){
+ return `<span class="av ${g?'g':''}" style="--s:${s||40}px;background:${col(n,g)}">${esc(ini(n))}</span>`;
+}
 
 function easter(y){
+ if(easterCache[y])return new Date(easterCache[y]);
  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),t=h+l-7*m+114;
- return new Date(y,Math.floor(t/31)-1,(t%31)+1,12);
+ const res=new Date(y,Math.floor(t/31)-1,(t%31)+1,12);
+ easterCache[y]=res.getTime();
+ return res;
 }
 
-function isHoliday(d){
+function isHoliday(d,patron=S&&S.patron){
  const w=d.getDay();
  if(w===0||w===6)return true;
- if(['1-1','6-1','25-4','1-5','2-6','15-8','1-11','8-12','25-12','26-12'].includes(d.getDate()+'-'+(d.getMonth()+1)))return true;
+ const dm=d.getDate()+'-'+(d.getMonth()+1);
+ if(['1-1','6-1','25-4','1-5','2-6','15-8','1-11','8-12','25-12','26-12'].includes(dm))return true;
+ if(patron&&patron.d===d.getDate()&&patron.m===d.getMonth()+1)return true;
  const p=easter(d.getFullYear());p.setDate(p.getDate()+1);
  return iso(p)===iso(d);
 }
@@ -150,92 +183,14 @@ function mon(s){
  return iso(d);
 }
 
+function addDays(s,n){
+ const d=dt(s);d.setDate(d.getDate()+n);return iso(d);
+}
+
 function weekDates(k){
  const d=dt(k),out=[];
  for(let z=0;z<7;z++){out.push(iso(d));d.setDate(d.getDate()+1)}
  return out;
-}
-
-function activeAbsences(date){
- const wk=mon(date);
- return S.absences.filter(a=>a.week===wk).map(a=>a.name);
-}
-
-function futureLimitDate(){
- const d=new Date();
- d.setMonth(d.getMonth()+6);
- d.setDate(d.getDate()+(7-((d.getDay()+6)%7)));
- return iso(d);
-}
-
-function calendarDates(){
- const out=[],removed=new Set(S.removed||[]);
- const end=futureLimitDate();
- let d=dt(S.start),guard=0;
-
- while(iso(d)<=end&&guard<10000){
-  const id=iso(d);
-  const work=!isHoliday(d)||(S.extra||[]).includes(id);
-  if(work&&!removed.has(id))out.push(id);
-  d.setDate(d.getDate()+1);
-  guard++;
- }
- return out;
-}
-
-function fullBuild(){
- if(!S||!S.names||!S.names.length)return [];
- ensure();
- const dates=calendarDates(),out=[];
- let pos=0;
-
- for(let i=0;i<dates.length;i++){
-  const date=dates[i];
-  const absent=new Set(activeAbsences(date));
-  const forced=S.overrides[date];
-
-  if(forced&&forced.g){
-   out.push({...forced});
-   continue;
-  }
-
-  let who,safe=0;
-  do{
-   who=S.names[pos%S.names.length];
-   pos=(pos+1)%S.names.length;
-   safe++;
-  }while(absent.has(who)&&safe<S.names.length*3);
-
-  if(forced){
-   out.push({...forced});
-  }else{
-   out.push({n:who,g:0,type:'normal'});
-  }
- }
-
- return out;
-}
-
-function prune(){
- if(!S)return;
- ensure();
- save();
-}
-
-function display(){
- const dates=calendarDates(),qAll=fullBuild();
- const today=todayS();
- const pastIdx=[],futureIdx=[];
- dates.forEach((d,i)=>{
-  if(d<today)pastIdx.push(i);
-  else futureIdx.push(i);
- });
- const keepPast=pastIdx.slice(-KEEP);
- const displayIdx=[...keepPast,...futureIdx];
- return {
-  ds:displayIdx.map(i=>dates[i]),
-  q:displayIdx.map(i=>qAll[i])
- };
 }
 
 function range(a,b){
@@ -244,14 +199,363 @@ function range(a,b){
  return x.getMonth()===y.getMonth()?`${x.getDate()} – ${y.getDate()} ${mo(y)}`:`${x.getDate()} ${mo(x)} – ${y.getDate()} ${mo(y)}`;
 }
 
+function fmtShort(s){
+ return dt(s).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});
+}
+
+function fmtLong(s){
+ return dt(s).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+}
+
 function wnum(k){
  const d=dt(k);d.setDate(d.getDate()+3);
  const j=new Date(d.getFullYear(),0,4,12);
  return 1+Math.round(((d-j)/864e5-3+((j.getDay()+6)%7))/7);
 }
 
+function futureLimitDate(startIso){
+ const now=new Date();
+ let base=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12);
+ if(startIso&&isIso(startIso)&&startIso>iso(base))base=dt(startIso);
+ const y=base.getFullYear(),m=base.getMonth()+6;
+ const lastDay=new Date(y,m+1,0,12).getDate();
+ const d=new Date(y,m,Math.min(base.getDate(),lastDay),12);
+ d.setDate(d.getDate()+(6-((d.getDay()+6)%7)));
+ return iso(d);
+}
+
+function activeAbsences(date,absList=S.absences){
+ const wk=mon(date);
+ return (absList||[]).filter(a=>a.week===wk).map(a=>a.name);
+}
+
+function workDatesBetween(startIso,endIso,extraArr,removedArr,patron){
+ const out=[],extra=new Set(extraArr||[]),removed=new Set(removedArr||[]);
+ if(!isIso(startIso)||!isIso(endIso)||startIso>endIso)return out;
+ let d=dt(startIso),guard=0;
+ while(iso(d)<=endIso&&guard<12000){
+  const id=iso(d);
+  if((!isHoliday(d,patron)||extra.has(id))&&!removed.has(id))out.push(id);
+  d.setDate(d.getDate()+1);
+  guard++;
+ }
+ return out;
+}
+
+// Legacy migration from v18 or older backups/localStorage into v20 schema
+function migrateData(raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new Error('Struttura non valida');
+ const names=Array.isArray(raw.names)?raw.names.map(x=>String(x||'').trim()).filter(Boolean):[];
+ if(names.length<2)throw new Error('Servono almeno 2 guidatori');
+ const uniqNames=[];
+ const seen=new Set();
+ names.forEach(n=>{if(!seen.has(n.toLowerCase())){seen.add(n.toLowerCase());uniqNames.push(n)}});
+ if(uniqNames.length<2)throw new Error('Nomi guidatori non validi');
+
+ const colors={};
+ if(raw.colors&&typeof raw.colors==='object'){
+  Object.keys(raw.colors).forEach(k=>{if(HEX_RE.test(raw.colors[k]))colors[k]=raw.colors[k]});
+ }
+ uniqNames.forEach((n,i)=>{if(!colors[n])colors[n]=PAL[i%PAL.length]});
+
+ const notes={};
+ if(raw.notes&&typeof raw.notes==='object'){
+  Object.keys(raw.notes).forEach(d=>{if(isIso(d)&&String(raw.notes[d]||'').trim())notes[d]=String(raw.notes[d]).trim()});
+ }
+
+ const extra=Array.isArray(raw.extra||raw.x)?[...new Set((raw.extra||raw.x).filter(isIso))].sort():[];
+ const removed=Array.isArray(raw.removed)?[...new Set(raw.removed.filter(isIso))].sort():[];
+ const absences=Array.isArray(raw.absences)?raw.absences.filter(a=>a&&isIso(a.week)&&typeof a.name==='string'&&a.name.trim()).map(a=>{
+  const wk=mon(a.week),nm=a.name.trim();
+  return {id:wk+'|'+nm,week:wk,name:nm,note:String(a.note||`${nm} assente`).trim()};
+ }):[];
+ const absMap=new Map();absences.forEach(a=>absMap.set(a.id,a));
+ const cleanAbs=[...absMap.values()];
+
+ let patron=null;
+ if(raw.patron&&typeof raw.patron==='object'){
+  const pm=+raw.patron.m,pd=+raw.patron.d;
+  if(pm>=1&&pm<=12&&pd>=1&&pd<=31)patron={m:pm,d:pd,name:String(raw.patron.name||'Santo Patrono').trim()};
+ }
+
+ const startRaw=isIso(raw.start)?raw.start:(isIso(raw.base)?raw.base:todayS());
+ const sinceRaw=isIso(raw.since)?raw.since:startRaw;
+ const lb=isIso(raw.lb)?raw.lb:null;
+
+ // Already v20?
+ if(raw.v>=20&&raw.history&&typeof raw.history==='object'){
+  const history={};
+  Object.keys(raw.history).forEach(d=>{
+   const e=raw.history[d];
+   if(isIso(d)&&e&&typeof e==='object'&&typeof e.n==='string'&&e.n.trim()){
+    history[d]={n:e.n.trim(),g:e.g?1:0,type:String(e.type||'normal')};
+    if(e.orig)history[d].orig=String(e.orig);
+    if(e.debtId)history[d].debtId=String(e.debtId);
+    if(e.extra)history[d].extra=1;
+   }
+  });
+  const guests={};
+  if(raw.guests&&typeof raw.guests==='object'){
+   Object.keys(raw.guests).forEach(d=>{
+    const e=raw.guests[d];
+    if(isIso(d)&&e&&typeof e.n==='string'&&e.n.trim())guests[d]={n:e.n.trim()};
+   });
+  }
+  const subs={};
+  if(raw.subs&&typeof raw.subs==='object'){
+   Object.keys(raw.subs).forEach(d=>{
+    const e=raw.subs[d];
+    if(isIso(d)&&e&&typeof e.n==='string'&&e.n.trim()){
+     subs[d]={n:e.n.trim(),g:e.g?1:0,type:String(e.type||'manual')};
+     if(e.orig)subs[d].orig=String(e.orig);
+     if(e.debtId)subs[d].debtId=String(e.debtId);
+    }
+   });
+  }
+  const swaps=Array.isArray(raw.swaps)?raw.swaps.filter(s=>s&&isIso(s.a)&&isIso(s.b)&&s.a!==s.b).map(s=>({
+   id:String(s.id||uid('sw')),a:s.a,b:s.b
+  })):[];
+  const debts=Array.isArray(raw.debts)?raw.debts.filter(x=>x&&typeof x.from==='string'&&typeof x.to==='string'&&isIso(x.date)).map(x=>({
+   id:String(x.id||uid('db')),from:x.from.trim(),to:x.to.trim(),date:x.date,
+   note:String(x.note||'').trim(),
+   settledDate:isIso(x.settledDate)?x.settledDate:null,
+   settledManual:!!x.settledManual
+  })):[];
+  const startPos=Number.isInteger(raw.startPos)?((raw.startPos%uniqNames.length)+uniqNames.length)%uniqNames.length:0;
+  return {v:SCHEMA_V,names:uniqNames,colors,start:startRaw,since:sinceRaw,startPos,history,notes,extra,removed,patron,absences:cleanAbs,guests,swaps,subs,debts,lb};
+ }
+
+ // Migrate from legacy v18 format
+ const overrides=(raw.overrides&&typeof raw.overrides==='object')?raw.overrides:{};
+ const today=todayS();
+ const history={},guests={},subs={};
+ let startPos=0,newStart=startRaw;
+
+ if(startRaw<today){
+  const pastDates=workDatesBetween(startRaw,addDays(today,-1),extra,removed,patron);
+  const extraSet=new Set(extra);
+  let pos=0;
+  for(const d of pastDates){
+   const forced=overrides[d];
+   if(forced&&forced.g){
+    history[d]={n:String(forced.n||'Ospite').trim(),g:1,type:String(forced.type||'guest')};
+    if(extraSet.has(d))history[d].extra=1;
+    continue;
+   }
+   const abs=new Set(activeAbsences(d,cleanAbs));
+   let who,safe=0;
+   do{who=uniqNames[pos%uniqNames.length];pos=(pos+1)%uniqNames.length;safe++}while(abs.has(who)&&safe<uniqNames.length*3);
+   const entry=forced?{n:String(forced.n||who).trim(),g:forced.g?1:0,type:String(forced.type||'manual')}:{n:who,g:0,type:'normal'};
+   if(extraSet.has(d))entry.extra=1;
+   history[d]=entry;
+  }
+  startPos=pos%uniqNames.length;
+  newStart=today;
+ }
+
+ Object.keys(overrides).forEach(d=>{
+  if(!isIso(d)||d<newStart)return;
+  const ov=overrides[d];
+  if(!ov||typeof ov.n!=='string'||!ov.n.trim())return;
+  if(ov.g&&ov.type==='guest')guests[d]={n:ov.n.trim()};
+  else subs[d]={n:ov.n.trim(),g:ov.g?1:0,type:ov.type==='swap'?'manual':String(ov.type||'manual')};
+ });
+
+ return {v:SCHEMA_V,names:uniqNames,colors,start:newStart,since:sinceRaw,startPos,history,notes,extra,removed,patron,absences:cleanAbs,guests,swaps:[],subs,debts:[],lb};
+}
+
+function ensure(){
+ if(!S)return;
+ if(!S.v||S.v<SCHEMA_V){S=migrateData(S);save()}
+ S.names=Array.isArray(S.names)?S.names:[];
+ S.colors=S.colors||{};
+ S.history=S.history||{};
+ S.notes=S.notes||{};
+ S.extra=Array.isArray(S.extra)?S.extra:[];
+ S.removed=Array.isArray(S.removed)?S.removed:[];
+ S.absences=Array.isArray(S.absences)?S.absences:[];
+ S.guests=S.guests||{};
+ S.swaps=Array.isArray(S.swaps)?S.swaps:[];
+ S.subs=S.subs||{};
+ S.debts=Array.isArray(S.debts)?S.debts:[];
+ S.start=isIso(S.start)?S.start:todayS();
+ S.since=isIso(S.since)?S.since:S.start;
+ S.startPos=Number.isInteger(S.startPos)&&S.names.length?((S.startPos%S.names.length)+S.names.length)%S.names.length:0;
+ S.names.forEach((n,i)=>{if(!HEX_RE.test(S.colors[n]||''))S.colors[n]=PAL[i%PAL.length]});
+}
+
+// Compute active rotation for dates >= S.start up to endIso (without mutating S)
+function computeActive(endIso){
+ const dates=workDatesBetween(S.start,endIso,S.extra,S.removed,S.patron);
+ const baseMap=new Map();
+ let pos=S.startPos||0;
+ const nLen=S.names.length;
+
+ // Pass 1: base rotation + guests (pausing pos) + weekly absences
+ for(const d of dates){
+  if(S.guests[d]){
+   baseMap.set(d,{n:S.guests[d].n,g:1,type:'guest',baseN:null});
+   continue;
+  }
+  const abs=new Set(activeAbsences(d));
+  const avail=S.names.filter(x=>!abs.has(x));
+  if(!avail.length){
+   baseMap.set(d,{n:'Nessuno',g:1,type:'uncovered',baseN:null});
+   continue;
+  }
+  let who,safe=0;
+  do{
+   who=S.names[pos%nLen];
+   pos=(pos+1)%nLen;
+   safe++;
+  }while(abs.has(who)&&safe<=nLen);
+  baseMap.set(d,{n:who,g:0,type:'normal',baseN:who});
+ }
+
+ // Pass 2: substitutions / repayments / manual overrides (do NOT alter pos)
+ for(const d of dates){
+  const sub=S.subs[d];
+  if(!sub)continue;
+  const cur=baseMap.get(d);
+  baseMap.set(d,{
+   n:sub.n,g:sub.g?1:0,type:sub.type||'manual',
+   orig:sub.orig||cur.n,debtId:sub.debtId||null,baseN:cur.baseN
+  });
+ }
+
+ return {dates,map:baseMap,endPos:nLen?pos%nLen:0};
+}
+
+// Build complete timeline (frozen S.history + computed active + atomic swaps)
+function buildAll(customEnd){
+ if(!S||!S.names.length)return {ds:[],map:new Map(),endPos:0};
+ const endIso=customEnd||futureLimitDate(S.start);
+ const allMap=new Map();
+
+ // Frozen history (< S.start)
+ Object.keys(S.history).sort().forEach(d=>{
+  if(d<S.start)allMap.set(d,{...S.history[d],frozen:1});
+ });
+
+ // Active dynamic dates (>= S.start)
+ const act=computeActive(endIso);
+ act.dates.forEach(d=>allMap.set(d,{...act.map.get(d),frozen:0}));
+
+ // Pass 3: atomic swaps applied AFTER base rotation so intermediate days NEVER shift
+ for(const sw of S.swaps){
+  const ea=allMap.get(sw.a),eb=allMap.get(sw.b);
+  if(!ea||!eb)continue;
+  allMap.set(sw.a,{...ea,n:eb.n,g:eb.g?1:0,type:'swap',orig:ea.n,swapId:sw.id,swapWith:sw.b});
+  allMap.set(sw.b,{...eb,n:ea.n,g:ea.g?1:0,type:'swap',orig:eb.n,swapId:sw.id,swapWith:sw.a});
+ }
+
+ const ds=[...allMap.keys()].sort();
+ return {ds,map:allMap,endPos:act.endPos};
+}
+
+// Freeze all days strictly < upToDate into S.history so past never shifts retroactively
+function freezeUntil(upToDate){
+ if(!S||!S.names.length||!isIso(upToDate)||upToDate<=S.start)return false;
+ const prevDay=addDays(upToDate,-1);
+ const endNeeded=futureLimitDate(upToDate);
+ const actUpTo=computeActive(prevDay);
+ const full=buildAll(endNeeded);
+ const extraSet=new Set(S.extra);
+
+ // Handle swaps that straddle upToDate (one side freezes, other side stays active)
+ const remainingSwaps=[];
+ for(const sw of S.swaps){
+  const aF=sw.a<upToDate,bF=sw.b<upToDate;
+  if(aF&&bF)continue; // both freeze into history
+  if(aF&&!bF){
+   const eb=full.map.get(sw.b);
+   if(eb)S.subs[sw.b]={n:eb.n,g:eb.g?1:0,type:'swap',orig:eb.orig||undefined};
+   continue;
+  }
+  if(!aF&&bF){
+   const ea=full.map.get(sw.a);
+   if(ea)S.subs[sw.a]={n:ea.n,g:ea.g?1:0,type:'swap',orig:ea.orig||undefined};
+   continue;
+  }
+  remainingSwaps.push(sw);
+ }
+
+ // Save resolved entries for all dates in [S.start, upToDate)
+ for(const d of actUpTo.dates){
+  const e=full.map.get(d);
+  if(!e)continue;
+  const rec={n:e.n,g:e.g?1:0,type:e.type||'normal'};
+  if(e.orig)rec.orig=e.orig;
+  if(e.debtId)rec.debtId=e.debtId;
+  if(extraSet.has(d))rec.extra=1;
+  S.history[d]=rec;
+  delete S.guests[d];
+  delete S.subs[d];
+ }
+
+ S.swaps=remainingSwaps;
+ S.start=upToDate;
+ S.startPos=actUpTo.endPos;
+ return true;
+}
+
+function freezePastIfNeeded(){
+ if(!S)return;
+ ensure();
+ const t=todayS();
+ if(S.start<t){
+  if(freezeUntil(t))save();
+ }
+}
+
+function openDebts(){
+ return (S&&S.debts||[]).filter(d=>!d.settledDate&&!d.settledManual);
+}
+
+function settledDebts(){
+ return (S&&S.debts||[]).filter(d=>d.settledDate||d.settledManual);
+}
+
+// Clear any guest/sub/swap/linked debt on date d before applying a new override or removing day
+function clearDayOverrides(d){
+ // If date had a repayment, re-open the linked debt
+ const prevSub=S.subs[d]||S.history[d];
+ if(prevSub&&prevSub.debtId){
+  if(prevSub.type==='repay'){
+   const db=S.debts.find(x=>x.id===prevSub.debtId);
+   if(db){db.settledDate=null;db.settledManual=false}
+  }else if(prevSub.type==='sub'){
+   const db=S.debts.find(x=>x.id===prevSub.debtId);
+   if(db&&db.settledDate){
+    // Also clean repayment on the settled date if it wasn't manual
+    const sd=db.settledDate;
+    if(S.subs[sd]&&S.subs[sd].debtId===db.id)delete S.subs[sd];
+    if(S.history[sd]&&S.history[sd].debtId===db.id){
+     const ex=S.history[sd].extra?1:undefined;
+     S.history[sd]={n:S.history[sd].orig||S.history[sd].n,g:0,type:'normal',...(ex?{extra:1}:{})};
+    }
+   }
+   S.debts=S.debts.filter(x=>x.id!==prevSub.debtId);
+  }
+ }
+ delete S.guests[d];
+ delete S.subs[d];
+ S.swaps=S.swaps.filter(sw=>sw.a!==d&&sw.b!==d);
+}
+
+function openDlg(html){
+ $('dlgi').innerHTML=html;
+ if(!$('dlg').open)$('dlg').showModal();
+ $('dlgi').scrollTop=0;
+}
+
+function closeDlg(){
+ if($('dlg').open)$('dlg').close();
+}
+
+// --- SETUP WIZARD ---
 function grab(){
- for(let i=0;i<5;i++){
+ for(let i=0;i<6;i++){
   const p=$('p'+i),c=$('c'+i);
   if(p)SV.n[i]=p.value;
   if(c)SV.c[i]=c.value;
@@ -267,8 +571,8 @@ function setN(n){
 function drawNames(){
  let h='';
  for(let i=0;i<setupN;i++){
-  const c=SV.c[i]||PAL[i];
-  h+=`<div class="nm"><span class="av" id="a${i}" style="--s:44px;background:${c}">${esc(ini(SV.n[i]))}</span>
+  const c=safeCol(SV.c[i],PAL[i%PAL.length]);
+  h+=`<div class="nm"><span class="av" id="a${i}" style="--s:42px;background:${c}">${esc(ini(SV.n[i]))}</span>
   <input id="p${i}" placeholder="Nome guidatore ${i+1}" value="${esc(SV.n[i]||'')}" oninput="upd(${i})" autocapitalize="words" autocomplete="off">
   <label class="sw" id="s${i}" style="background:${c}"><input type="color" id="c${i}" value="${c}" oninput="upd(${i})"></label></div>`;
  }
@@ -277,7 +581,7 @@ function drawNames(){
 }
 
 function upd(i){
- const c=$('c'+i).value;
+ const c=safeCol($('c'+i).value,PAL[i%PAL.length]);
  $('a'+i).style.background=c;
  $('a'+i).textContent=ini($('p'+i).value);
  $('s'+i).style.background=c;
@@ -287,7 +591,7 @@ function upd(i){
 function prev(){
  let h='';
  for(let i=0;i<setupN;i++){
-  const n=($('p'+i)||{}).value||'',c=($('c'+i)||{}).value||PAL[i];
+  const n=($('p'+i)||{}).value||'',c=safeCol(($('c'+i)||{}).value,PAL[i%PAL.length]);
   h+=`<div class="it"><span class="av" style="--s:30px;background:${c}">${esc(ini(n))}</span><small>${esc(n||('Nome '+(i+1)))}</small></div><span class="ar">›</span>`;
  }
  $('ord').innerHTML=h+'<span class="ar">↻</span>';
@@ -296,236 +600,665 @@ function prev(){
 function create(){
  grab();
  const names=[],colors={};
-
  for(let i=0;i<setupN;i++){
   const n=($('p'+i).value||'').trim();
   names.push(n);
-  colors[n]=$('c'+i).value;
+  colors[n]=safeCol($('c'+i).value,PAL[i%PAL.length]);
  }
-
  if(names.some(x=>!x))return alert('Compila il nome di tutti i guidatori');
  if(new Set(names.map(x=>x.toLowerCase())).size<names.length)return alert('I nomi devono essere diversi');
- if(!$('sd').value)return alert('Scegli la data di partenza');
+ const sd=$('sd').value;
+ if(!isIso(sd))return alert('Scegli la data di partenza');
 
- S={names,colors,start:$('sd').value,since:$('sd').value,notes:{},extra:[],removed:[],absences:[],overrides:{},lb:null};
- prune();initOpen=0;window._sc=0;render();
+ S={v:SCHEMA_V,names,colors,start:sd,since:sd,startPos:0,history:{},notes:{},extra:[],removed:[],patron:null,absences:[],guests:{},swaps:[],subs:{},debts:[],lb:null};
+ freezePastIfNeeded();
+ save();
+ tab='c';openW.clear();showPast=false;initOpen=0;window._sc=0;
+ render();toast('Calendario creato!');
 }
 
+// --- BACKUP EXPORT / IMPORT ---
 async function exp(){
- S.lb=todayS();save();
- const json=JSON.stringify({app:'turni-auto',v:18,data:S});
- const fn='turni-backup-'+todayS()+'.json';
+ const prevLb=S.lb;
+ const nowStr=todayS();
+ const payload={...S,lb:nowStr};
+ const json=JSON.stringify({app:'turni-auto',v:SCHEMA_V,data:payload});
+ const fn='turni-backup-'+nowStr+'.json';
 
  try{
   const f=new File([json],fn,{type:'application/json'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});render();return}
- }catch(e){if(e.name==='AbortError')return}
+  if(navigator.canShare&&navigator.canShare({files:[f]})){
+   await navigator.share({files:[f],title:'Backup Turni Auto'});
+   S.lb=nowStr;save();render();toast('Backup condiviso');return;
+  }
+ }catch(e){
+  if(e.name==='AbortError')return;
+ }
 
+ const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));
  const a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));
- a.download=fn;
- document.body.appendChild(a);a.click();a.remove();render();
-}
-
-function migrate(old){
- if(old.start)return old;
- return {
-  names:old.names||[],
-  colors:old.colors||{},
-  start:old.base||todayS(),
-  since:old.since||old.base||todayS(),
-  notes:old.notes||{},
-  extra:old.x||[],
-  removed:[],
-  absences:[],
-  overrides:{},
-  lb:old.lb||null
- };
+ a.href=url;a.download=fn;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),4000);
+ S.lb=nowStr;
+ if(!save())S.lb=prevLb;
+ render();toast('Backup scaricato');
 }
 
 function imp(input){
- const f=input.files[0];if(!f)return;
+ const f=input.files&&input.files[0];if(!f)return;
  const rd=new FileReader();
-
  rd.onload=()=>{
   try{
    const o=JSON.parse(rd.result);
-   if(o.app!=='turni-auto'||!o.data)throw 0;
+   if(!o||o.app!=='turni-auto'||!o.data)throw new Error('Formato non valido');
+   const nextS=migrateData(o.data);
    if(S&&!confirm('Sostituire i dati attuali con quelli del backup?'))return;
-   S=migrate(o.data);ensure();prune();tab='c';initOpen=0;window._sc=0;render();alert('Backup importato');
-  }catch(e){alert('File di backup non valido')}
-  input.value='';
+   S=nextS;
+   freezePastIfNeeded();
+   save();
+   tab='c';openW.clear();showPast=false;initOpen=0;window._sc=0;
+   render();toast('Backup importato con successo');
+  }catch(e){
+   console.error(e);
+   alert('File di backup non valido o danneggiato');
+  }finally{
+   input.value='';
+  }
  };
-
+ rd.onerror=()=>{input.value='';alert('Errore nella lettura del file')};
  rd.readAsText(f);
 }
 
+// --- DAY EDITING ---
 function noteSet(d,v){
  const n=(v||'').trim();
  if(n)S.notes[d]=n;
  else delete S.notes[d];
 }
 
-function edit(i){
- const {ds,q}=display(),d=ds[i],x=q[i],past=d<todayS(),extra=S.extra.includes(d);
- const hasOverride=!!S.overrides[d];
+function edit(d){
+ const {map}=buildAll(),x=map.get(d);
+ if(!x)return;
+ const today=todayS(),past=d<today,extra=S.extra.includes(d)||!!x.extra;
+ const inHist=!!x.frozen;
+ const hasGuest=!!S.guests[d];
+ const hasSub=!!S.subs[d];
+ const swapObj=S.swaps.find(sw=>sw.a===d||sw.b===d);
  const weekAbsences=S.absences.filter(a=>a.week===mon(d));
+ const canRepay=openDebts().filter(db=>db.to===x.n);
+ const isHistSub=inHist&&(x.type==='sub'||x.type==='repay');
 
- $('dlg').innerHTML=`
- <div class="hrow" style="justify-content:flex-start;gap:12px">
+ let resetBtn='';
+ if(swapObj){
+  const partner=swapObj.a===d?swapObj.b:swapObj.a;
+  resetBtn=`<button class="b s" onclick="undoSwap('${esc(swapObj.id)}')">Annulla scambio con ${esc(fmtShort(partner))}</button>`;
+ }else if(hasGuest){
+  resetBtn=`<button class="b x" onclick="resetDay('${d}')">Rimuovi ospite (riprende giro normale)</button>`;
+ }else if(hasSub||isHistSub){
+  const lbl=x.type==='sub'?'Annulla sostituzione (e chiudi debito)':x.type==='repay'?'Annulla recupero (riapre debito)':'Ripristina turno automatico';
+  resetBtn=`<button class="b s" onclick="resetDay('${d}')">${lbl}</button>`;
+ }
+
+ const repayBtns=canRepay.map(db=>
+  `<button class="b k" data-id="${esc(db.id)}" onclick="repayDebt('${d}',this.dataset.id)">Restituisci turno a ${esc(db.to)} (guida ${esc(db.from)} · dal ${esc(fmtShort(db.date))})</button>`
+ ).join('');
+
+ openDlg(`
+ <div class="hrow" style="justify-content:flex-start;gap:12px;margin-bottom:8px">
   ${av(x.n,x.g,48)}
-  <div><b style="font-size:18px">${dt(d).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}</b>
-  ${extra?'<div class="sm">Giorno extra</div>':''}${past?'<div class="sm">Giorno passato: puoi correggere dati e note</div>':''}</div>
+  <div>
+   <b style="font-size:18px;text-transform:capitalize">${esc(fmtLong(d))}</b>
+   ${extra?'<div class="sm">Giorno lavorativo extra</div>':''}
+   ${x.type==='sub'&&x.orig?`<div class="sm">Sostituzione al posto di <b>${esc(x.orig)}</b></div>`:''}
+   ${x.type==='repay'&&x.orig?`<div class="sm">Recupero restituito a <b>${esc(x.orig)}</b></div>`:''}
+   ${x.type==='swap'&&x.swapWith?`<div class="sm">Scambiato con ${esc(fmtShort(x.swapWith))}</div>`:''}
+   ${past?'<div class="sm">Giorno passato (storico congelato: le modifiche valgono solo qui)</div>':''}
+  </div>
  </div>
- <input id="en" list="nl" value="${esc(x.n)}" placeholder="Chi guida">
+
+ ${repayBtns}
+
+ <label class="lbl">Chi guida questo giorno</label>
+ <input id="en" list="nl" value="${esc(x.n==='Nessuno'?'':x.n)}" placeholder="Nome guidatore">
  <datalist id="nl">${S.names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
- <textarea id="et" rows="3" placeholder="Note del giorno">${esc(S.notes[d])}</textarea>
- <button class="b" onclick="saveDay(${i})">Salva modifiche (questo giorno)</button>
- ${hasOverride?`<button class="b s" onclick="resetDay('${d}')">Ripristina turno automatico (${x.type==='swap'?'annulla scambio':'annulla modifica'})</button>`:''}
- <button class="b s" onclick="swapUI(${i})">Scambia con un altro giorno</button>
- ${past?'':`
- <button class="b s" onclick="absenceUI(${i})">Imposta assenza questa settimana</button>
- ${weekAbsences.map(a=>`<button class="b s" data-id="${esc(a.id)}" onclick="undoAbsence(this.dataset.id)">Annulla assenza di ${esc(a.name)}</button>`).join('')}
- <button class="b s" onclick="guestUI(${i})">Inserisci ospite qui</button>
- ${x.g&&x.type==='guest'?`<button class="b x" onclick="removeGuest('${d}')">Rimuovi ospite</button>`:''}
- <button class="b x" onclick="removeDay('${d}')">Rimuovi questo giorno</button>`}
- ${extra?`<button class="b x" onclick="removeExtra('${d}')">Rimuovi giorno extra</button>`:''}
- <button class="b s" onclick="$('dlg').close()">Annulla</button>`;
- $('dlg').showModal();
+ <label class="lbl">Note del giorno</label>
+ <textarea id="et" rows="2" placeholder="Es. auto dal meccanico, orario diverso...">${esc(S.notes[d]||'')}</textarea>
+ <button class="b" onclick="saveDay('${d}')">Salva modifiche (questo giorno)</button>
+
+ ${resetBtn}
+ ${x.n!=='Nessuno'&&!x.g&&x.type!=='sub'&&x.type!=='repay'?`<button class="b w" onclick="subUI('${d}')">Sostituzione (giorno da ridare)</button>`:''}
+ ${!past?`<button class="b s" onclick="swapUI('${d}')">Scambia con un altro giorno</button>`:''}
+ ${!past&&!inHist?`
+  <button class="b s" onclick="guestUI('${d}')">Inserisci ospite (mette in pausa il giro)</button>
+  <button class="b s" onclick="absenceUI('${d}')">Assenza settimanale</button>
+  ${weekAbsences.map(a=>`<button class="b s" data-id="${esc(a.id)}" onclick="undoAbsence(this.dataset.id)">Annulla assenza di ${esc(a.name)}</button>`).join('')}
+  ${extra?`<button class="b x" onclick="removeExtra('${d}')">Rimuovi giorno extra</button>`:`<button class="b x" onclick="removeDay('${d}')">Chiudi / Rimuovi questo giorno</button>`}
+ `:''}
+ ${!past&&inHist?`<button class="b x" onclick="removeDay('${d}')">Chiudi / Rimuovi questo giorno</button>`:''}
+ <button class="b s" onclick="closeDlg()">Chiudi</button>`);
 }
 
-function saveDay(i){
- const {ds,q}=display(),d=ds[i],n=$('en').value.trim();
- if(!n)return alert('Inserisci un nome');
+function saveDay(d){
+ const {map}=buildAll(),cur=map.get(d);
+ if(!cur)return;
+ const raw=$('en').value.trim();
+ if(!raw)return alert('Inserisci un nome');
  noteSet(d,$('et').value);
- if(n!==q[i].n||S.overrides[d]){
-  S.overrides[d]={n,g:S.names.includes(n)?0:1,type:S.names.includes(n)?'manual':'guest'};
+
+ // Only alter driver assignment if name actually changed
+ if(raw!==cur.n){
+  const matched=S.names.find(x=>x.toLowerCase()===raw.toLowerCase());
+  const finalN=matched||raw,isG=matched?0:1;
+  clearDayOverrides(d);
+  if(cur.frozen){
+   S.history[d]={n:finalN,g:isG,type:'manual',extra:cur.extra?1:undefined};
+  }else{
+   S.subs[d]={n:finalN,g:isG,type:'manual',orig:cur.n};
+  }
  }
- save();$('dlg').close();render();
+ save();closeDlg();render();toast('Modifiche salvate');
 }
 
 function resetDay(d){
- delete S.overrides[d];save();$('dlg').close();render();
+ const {map}=buildAll(),cur=map.get(d);
+ if(!cur)return;
+ clearDayOverrides(d);
+ if(cur.frozen){
+  const origN=cur.orig||cur.n;
+  S.history[d]={n:origN,g:S.names.includes(origN)?0:1,type:'normal',extra:cur.extra?1:undefined};
+ }
+ save();closeDlg();render();toast('Turno ripristinato');
 }
 
-function swapUI(i){
- const {ds,q}=display(),lo=Math.max(0,i-15),hi=Math.min(q.length-1,i+40);
- let o='';
- for(let j=lo;j<=hi;j++){
-  if(j===i)continue;
-  o+=`<option value="${j}"${j===i+1?' selected':''}>${dt(ds[j]).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})} · ${esc(q[j].n)}</option>`;
+// --- SUBSTITUTION WITH DEBT ("GIORNO DA RIDARE") ---
+function subUI(d){
+ const {map}=buildAll(),cur=map.get(d);
+ if(!cur)return;
+ const others=S.names.filter(n=>n!==cur.n);
+ if(!others.length)return alert('Servono almeno 2 guidatori');
+ const openFromOthers=openDebts().filter(db=>db.to===cur.n);
+ openDlg(`
+ <b style="font-size:18px">Sostituzione (da restituire)</b>
+ <div class="sm" style="margin:6px 0 10px">Oggi tocca a <b>${esc(cur.n)}</b>. Scegli chi guida al suo posto: il resto del giro non cambia e verrà creato un promemoria che <b>${esc(cur.n)}</b> deve 1 giorno.</div>
+ ${openFromOthers.length?`<div class="debt-box"><h4>Nota: ci sono già turni da restituire a ${esc(cur.n)}</h4><div class="sm">Se guida chi ti doveva un giorno, usa il pulsante verde "Restituisci turno" nella schermata precedente per chiudere il debito.</div></div>`:''}
+ <label class="lbl">Chi guida al posto di ${esc(cur.n)}?</label>
+ <select id="sub_who">${others.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select>
+ <label class="lbl">Motivo (opzionale)</label>
+ <textarea id="sub_nt" rows="2" placeholder="Es. auto dal meccanico, imprevisto...">${esc(S.notes[d]||'')}</textarea>
+ <button class="b w" onclick="doSub('${d}')">Conferma sostituzione</button>
+ <button class="b s" onclick="edit('${d}')">Indietro</button>`);
+}
+
+function doSub(d){
+ const {map}=buildAll(),cur=map.get(d);
+ if(!cur)return;
+ const who=$('sub_who').value;
+ if(!who||who===cur.n)return;
+ const nt=$('sub_nt').value.trim();
+
+ // Check if 'who' actually owes 'cur.n' a day already!
+ const opp=openDebts().find(db=>db.from===who&&db.to===cur.n);
+ if(opp&&confirm(`${who} doveva già 1 giorno a ${cur.n} (dal ${fmtShort(opp.date)}). Vuoi chiudere quel debito invece di aprirne uno nuovo?`)){
+  if(nt)noteSet(d,nt);
+  repayDebt(d,opp.id);
+  return;
  }
 
- $('dlg').innerHTML=`<b style="font-size:18px">Scambia turno</b>
- <div class="sm" style="margin:6px 0 10px">I due guidatori selezionati vengono invertiti. Il resto del calendario non cambia.</div>
- <select id="swd">${o}</select>
- <button class="b" onclick="doSwap(${i})">Scambia</button>
- <button class="b s" onclick="$('dlg').close()">Annulla</button>`;
- $('dlg').showModal();
+ clearDayOverrides(d);
+ const debt={id:uid('db'),from:cur.n,to:who,date:d,note:nt,settledDate:null,settledManual:false};
+ S.debts.push(debt);
+ if(nt)noteSet(d,nt);
+ if(cur.frozen){
+  S.history[d]={n:who,g:0,type:'sub',orig:cur.n,debtId:debt.id,extra:cur.extra?1:undefined};
+ }else{
+  S.subs[d]={n:who,g:0,type:'sub',orig:cur.n,debtId:debt.id};
+ }
+ save();closeDlg();render();toast(`${cur.n} deve 1 giorno a ${who}`);
 }
 
-function doSwap(i){
- const j=+$('swd').value;if(Number.isNaN(j)||j===i)return;
- const {ds,q}=display(),a=q[i],b=q[j];
- S.overrides[ds[i]]={n:b.n,g:b.g?1:0,type:'swap'};
- S.overrides[ds[j]]={n:a.n,g:a.g?1:0,type:'swap'};
- save();$('dlg').close();render();
+function repayDebt(d,debtId){
+ const {map}=buildAll(),cur=map.get(d),db=S.debts.find(x=>x.id===debtId&&!x.settledDate&&!x.settledManual);
+ if(!cur||!db)return;
+ clearDayOverrides(d);
+ db.settledDate=d;
+ db.settledManual=false;
+ if(cur.frozen){
+  S.history[d]={n:db.from,g:0,type:'repay',orig:db.to,debtId:db.id,extra:cur.extra?1:undefined};
+ }else{
+  S.subs[d]={n:db.from,g:0,type:'repay',orig:db.to,debtId:db.id};
+ }
+ save();closeDlg();render();toast(`Turno restituito: debito ${db.from} → ${db.to} saldato!`);
 }
 
-function guestUI(i){
- const {ds}=display(),d=ds[i];
- $('dlg').innerHTML=`<b style="font-size:18px">Inserisci ospite</b>
- <div class="sm" style="margin:6px 0 10px">L'ospite guida in questo giorno. Il giro prosegue regolarmente dal turno successivo.</div>
- <input id="gn" placeholder="Nome ospite">
- <textarea id="gt" rows="3" placeholder="Nota opzionale">${esc(S.notes[d])}</textarea>
+function settleDebtManual(debtId){
+ const db=S.debts.find(x=>x.id===debtId);if(!db)return;
+ if(!confirm(`Segnare come saldato il turno che ${db.from} deve a ${db.to} (senza modificare il calendario)?`))return;
+ db.settledManual=true;
+ db.settledDate=todayS();
+ save();render();toast('Debito segnato come saldato');
+}
+
+function reopenDebt(debtId){
+ const db=S.debts.find(x=>x.id===debtId);if(!db)return;
+ if(db.settledDate&&!db.settledManual){
+  const sd=db.settledDate;
+  if(S.subs[sd]&&S.subs[sd].debtId===db.id)delete S.subs[sd];
+  if(S.history[sd]&&S.history[sd].debtId===db.id){
+   const ex=S.history[sd].extra?1:undefined;
+   S.history[sd]={n:S.history[sd].orig||db.to,g:0,type:'normal',...(ex?{extra:1}:{})};
+  }
+ }
+ db.settledDate=null;db.settledManual=false;
+ save();render();toast('Promemoria riaperto');
+}
+
+// --- ATOMIC SWAPS ---
+function swapUI(d){
+ const {ds,map}=buildAll(),today=todayS();
+ const idx=ds.indexOf(d);
+ if(idx<0)return;
+ const opts=[];
+ for(let j=0;j<ds.length;j++){
+  const dj=ds[j];
+  if(dj===d||dj<today)continue;
+  if(Math.abs(j-idx)>45)continue;
+  opts.push(`<option value="${dj}"${j===idx+1?' selected':''}>${esc(fmtShort(dj))} · ${esc(map.get(dj).n)}</option>`);
+ }
+ if(!opts.length)return alert('Non ci sono altri giorni disponibili per lo scambio');
+ openDlg(`
+ <b style="font-size:18px">Scambia turno</b>
+ <div class="sm" style="margin:6px 0 10px">I due guidatori selezionati vengono invertiti (anche se uno è un ospite). Il resto del calendario non cambia.</div>
+ <select id="swd">${opts.join('')}</select>
+ <button class="b" onclick="doSwap('${d}')">Conferma scambio</button>
+ <button class="b s" onclick="edit('${d}')">Indietro</button>`);
+}
+
+function doSwap(da){
+ const db=$('swd').value;
+ if(!isIso(db)||db===da)return;
+ // Avoid conflicting existing swaps on the same pair
+ S.swaps=S.swaps.filter(sw=>!((sw.a===da&&sw.b===db)||(sw.a===db&&sw.b===da)));
+ S.swaps.push({id:uid('sw'),a:da,b:db});
+ save();closeDlg();render();toast('Turni scambiati');
+}
+
+function undoSwap(swapId){
+ S.swaps=S.swaps.filter(sw=>sw.id!==swapId);
+ save();closeDlg();render();toast('Scambio annullato su entrambi i giorni');
+}
+
+// --- GUEST (PAUSES ROTATION) ---
+function guestUI(d){
+ openDlg(`
+ <b style="font-size:18px">Inserisci ospite</b>
+ <div class="sm" style="margin:6px 0 10px">L'ospite guida in questo giorno e il giro si mette in pausa (chi doveva guidare oggi guiderà il prossimo giorno lavorativo).</div>
+ <input id="gn" placeholder="Nome ospite" autocapitalize="words">
+ <textarea id="gt" rows="2" placeholder="Nota opzionale">${esc(S.notes[d]||'')}</textarea>
  <button class="b" onclick="addGuest('${d}')">Inserisci ospite</button>
- <button class="b s" onclick="$('dlg').close()">Annulla</button>`;
- $('dlg').showModal();
+ <button class="b s" onclick="edit('${d}')">Indietro</button>`);
 }
 
 function addGuest(d){
  const n=$('gn').value.trim()||'Ospite';
+ clearDayOverrides(d);
  noteSet(d,$('gt').value);
- S.overrides[d]={n,g:1,type:'guest'};
- save();$('dlg').close();render();
+ S.guests[d]={n};
+ save();closeDlg();render();toast('Ospite inserito');
 }
 
-function removeGuest(d){
- delete S.overrides[d];save();$('dlg').close();render();
-}
-
-function absenceUI(i){
- const {ds,q}=display(),d=ds[i],w=mon(d),wd=weekDates(w);
- const currentDriver=S.names.includes(q[i].n)?q[i].n:S.names[0];
- const opts=S.names.map(n=>`<option value="${esc(n)}"${n===currentDriver?' selected':''}>${esc(n)}</option>`).join('');
-
- $('dlg').innerHTML=`<b style="font-size:18px">Guidatore assente</b>
- <div class="sm" style="margin:6px 0 10px">Seleziona chi non guiderà nella settimana ${range(wd[0],wd[6])}. I suoi turni verranno saltati e gli altri guidatori si compatteranno.</div>
- <select id="as_who">${opts}</select>
- <textarea id="an" rows="3" placeholder="Motivo">Assente</textarea>
+// --- WEEKLY ABSENCES (1 OR MORE FULL WEEKS) ---
+function absenceUI(d){
+ const {map}=buildAll(),cur=map.get(d),w=mon(d);
+ const defDriver=cur&&S.names.includes(cur.n)?cur.n:S.names[0];
+ openDlg(`
+ <b style="font-size:18px">Assenza settimanale</b>
+ <div class="sm" style="margin:6px 0 10px">Se un guidatore manca per l'intera settimana lavorativa, viene saltato e gli altri si compattano. Se invece è presente anche solo 1 giorno, usa "Scambia" o "Sostituzione".</div>
+ <label class="lbl">Chi è assente?</label>
+ <select id="as_who">${S.names.map(n=>`<option value="${esc(n)}"${n===defDriver?' selected':''}>${esc(n)}</option>`).join('')}</select>
+ <label class="lbl">Durata (settimane intere da lun ${esc(fmtShort(w))})</label>
+ <select id="as_wks">
+  <option value="1">1 settimana (${esc(range(w,addDays(w,4)))})</option>
+  <option value="2">2 settimane (${esc(range(w,addDays(w,11)))})</option>
+  <option value="3">3 settimane (${esc(range(w,addDays(w,18)))})</option>
+  <option value="4">4 settimane (${esc(range(w,addDays(w,25)))})</option>
+ </select>
+ <label class="lbl">Motivo</label>
+ <textarea id="an" rows="2" placeholder="Es. Ferie, trasferta, malattia">Assente</textarea>
  <button class="b" onclick="addAbsence('${w}')">Conferma assenza</button>
- <button class="b s" onclick="$('dlg').close()">Annulla</button>`;
- $('dlg').showModal();
+ <button class="b s" onclick="edit('${d}')">Indietro</button>`);
 }
 
-function addAbsence(whoWeek){
- const name=$('as_who').value;
- const note=$('an').value.trim()||`${name} assente`,id=whoWeek+'|'+name;
- if(S.absences.some(a=>a.id===id))return alert('Questa assenza è già presente per questa settimana.');
- S.absences.push({id,week:whoWeek,name,note});
- save();$('dlg').close();render();
+function addAbsence(startWeek){
+ const name=$('as_who').value,wks=Math.max(1,Math.min(4,+$('as_wks').value||1));
+ const note=$('an').value.trim()||`${name} assente`;
+
+ // Check if driver already drove earlier in the current week
+ if(startWeek===mon(todayS())){
+  const droveThisWeek=Object.keys(S.history).some(d=>mon(d)===startWeek&&S.history[d].n===name);
+  if(droveThisWeek&&!confirm(`${name} ha già guidato questa settimana. Vuoi comunque segnarlo assente per i giorni rimanenti?`))return;
+ }
+
+ // Validate that not all drivers become absent in any target week
+ for(let k=0;k<wks;k++){
+  const wk=addDays(startWeek,k*7);
+  const existing=new Set(S.absences.filter(a=>a.week===wk).map(a=>a.name));
+  existing.add(name);
+  if(existing.size>=S.names.length){
+   return alert(`Nella settimana del ${range(wk,addDays(wk,4))} risulterebbero assenti tutti i guidatori. Se non lavora nessuno, usa "Chiudi giorni / Ponte".`);
+  }
+ }
+
+ let added=0;
+ for(let k=0;k<wks;k++){
+  const wk=addDays(startWeek,k*7),id=wk+'|'+name;
+  if(!S.absences.some(a=>a.id===id)){
+   S.absences.push({id,week:wk,name,note});
+   added++;
+  }
+ }
+ if(!added)return alert('Questa assenza è già presente.');
+ S.absences.sort((a,b)=>a.week.localeCompare(b.week));
+ save();closeDlg();render();toast(wks>1?`Assenza aggiunta (${wks} settimane)`:'Assenza settimanale aggiunta');
 }
 
 function undoAbsence(id){
  const a=S.absences.find(x=>x.id===id);if(!a)return;
- if(!confirm(`Annullare l'assenza di ${a.name}?`))return;
+ if(a.week<mon(todayS()))return alert('Le assenze di settimane già concluse restano nello storico e non possono modificare il passato.');
+ if(!confirm(`Annullare l'assenza di ${a.name} (${range(a.week,addDays(a.week,4))})?`))return;
  S.absences=S.absences.filter(x=>x.id!==id);
- save();$('dlg').close();render();
+ save();closeDlg();render();toast('Assenza annullata');
 }
 
-function addExtra(){
- $('dlg').innerHTML=`<b style="font-size:18px">Aggiungi giorno lavorativo</b>
- <div class="sm" style="margin:6px 0 10px">Aggiunge un sabato, una domenica o una festività nel giro normale.</div>
- <input id="xd" type="date">
- <button class="b" onclick="doExtra()">Aggiungi giorno</button>
- <button class="b s" onclick="$('dlg').close()">Annulla</button>`;
- $('dlg').showModal();
+// --- EXTRA WORKING DAYS & CLOSURES / PONTI ---
+function calModUI(mode='extra'){
+ openDlg(`
+ <b style="font-size:18px">Modifica calendario</b>
+ <div class="seg smseg">
+  <button class="${mode==='extra'?'on':''}" onclick="calModUI('extra')">+ Giorno extra</button>
+  <button class="${mode==='close'?'on':''}" onclick="calModUI('close')">Chiudi / Ponte</button>
+ </div>
+ ${mode==='extra'?`
+  <div class="sm" style="margin:6px 0 10px">Aggiunge un sabato, una domenica o una festività come giorno lavorativo nel giro normale.</div>
+  <label class="lbl">Data</label>
+  <input id="xd" type="date" min="${todayS()}">
+  <button class="b" onclick="doExtra()">Aggiungi giorno extra</button>
+ `:`
+  <div class="sm" style="margin:6px 0 10px">Segna uno o più giorni come non lavorativi (ponte, ferie aziendali, chiusura). I turni slittano al primo giorno lavorativo successivo.</div>
+  <div class="row2">
+   <div><label class="lbl">Dal</label><input id="cd1" type="date" min="${todayS()}" value="${todayS()}"></div>
+   <div><label class="lbl">Al (opzionale)</label><input id="cd2" type="date" min="${todayS()}"></div>
+  </div>
+  <button class="b x" onclick="doCloseRange()">Segna come giorni chiusi</button>
+ `}
+ <button class="b s" onclick="closeDlg()">Annulla</button>`);
 }
 
 function doExtra(){
- const d=$('xd').value;
- if(!d)return alert('Scegli una data');
+ const d=$('xd').value,today=todayS();
+ if(!isIso(d))return alert('Scegli una data');
+ if(d<today)return alert('Puoi aggiungere solo giorni da oggi in avanti');
+ if(d<S.start)return alert(`La data è precedente all'inizio del ciclo attivo (${fmtShort(S.start)})`);
+ if(S.removed.includes(d)){
+  S.removed=S.removed.filter(x=>x!==d);
+  save();closeDlg();render();toast('Giorno ripristinato nel calendario');return;
+ }
  if(S.extra.includes(d))return alert('Questo giorno è già presente tra i giorni extra');
- if(d<todayS())return alert('Puoi aggiungere solo giorni da oggi in avanti');
  if(!isHoliday(dt(d)))return alert('Questo giorno è già un normale giorno lavorativo');
- S.extra.push(d);S.extra.sort();save();$('dlg').close();render();
+ S.extra.push(d);S.extra.sort();
+ save();closeDlg();render();toast('Giorno extra aggiunto');
+}
+
+function doCloseRange(){
+ const d1=$('cd1').value,d2=$('cd2').value||d1,today=todayS();
+ if(!isIso(d1)||!isIso(d2))return alert('Date non valide');
+ if(d1<today)return alert('Puoi chiudere solo giorni da oggi in avanti');
+ if(d2<d1)return alert('La data di fine deve essere uguale o successiva a quella di inizio');
+ let cur=d1,count=0,guard=0;
+ while(cur<=d2&&guard<366){
+  if(S.extra.includes(cur)){
+   S.extra=S.extra.filter(x=>x!==cur);
+   clearDayOverrides(cur);count++;
+  }else if(!isHoliday(dt(cur))&&!S.removed.includes(cur)){
+   S.removed.push(cur);
+   clearDayOverrides(cur);
+   if(cur<S.start&&S.history[cur])delete S.history[cur];
+   count++;
+  }
+  cur=addDays(cur,1);guard++;
+ }
+ if(!count)return alert('Nessun giorno lavorativo presente in questo intervallo');
+ S.removed.sort();
+ save();closeDlg();render();toast(count===1?'Giorno chiuso':`${count} giorni chiusi`);
 }
 
 function removeExtra(d){
+ if(d<todayS())return alert('Non è possibile rimuovere un giorno extra già passato.');
  if(!confirm('Rimuovere questo giorno extra?'))return;
- S.extra=S.extra.filter(x=>x!==d);delete S.overrides[d];save();$('dlg').close();render();
+ S.extra=S.extra.filter(x=>x!==d);
+ clearDayOverrides(d);delete S.notes[d];
+ save();closeDlg();render();toast('Giorno extra rimosso');
 }
 
 function removeDay(d){
- if(!confirm('Rimuovere questo giorno? I giorni successivi verranno ricalcolati come se non fosse mai esistito.'))return;
- if(!S.removed.includes(d))S.removed.push(d);
- delete S.overrides[d];delete S.notes[d];save();$('dlg').close();render();
+ if(d<todayS())return alert('Non è possibile rimuovere un giorno già passato.');
+ if(!confirm('Chiudere questo giorno? I turni successivi slitteranno come se non si lavorasse.'))return;
+ if(S.extra.includes(d))S.extra=S.extra.filter(x=>x!==d);
+ else if(!S.removed.includes(d)){S.removed.push(d);S.removed.sort()}
+ clearDayOverrides(d);
+ if(d<S.start&&S.history[d])delete S.history[d];
+ delete S.notes[d];
+ save();closeDlg();render();toast('Giorno chiuso (ripristinabile in Impostazioni)');
 }
 
-function show(t){tab=t;render();if(t!=='c')scrollTo(0,0)}
-function tw(k){openW.has(k)?openW.delete(k):openW.add(k);const e=$('w_'+k);if(e)e.classList.toggle('open')}
-function tp(){showPast=!showPast;$('pg').classList.toggle('open')}
+function restoreDay(d){
+ S.removed=S.removed.filter(x=>x!==d);
+ save();render();toast('Giorno ripristinato');
+}
 
+// --- SANTO PATRONO ---
+function savePatron(){
+ const d=+$('pat_d').value,m=+$('pat_m').value,nm=$('pat_n').value.trim()||'Santo Patrono';
+ if(!d||!m||d<1||d>31||m<1||m>12)return alert('Inserisci giorno e mese validi');
+ S.patron={d,m,name:nm};
+ save();render();toast(`Santo Patrono salvato (${d}/${m})`);
+}
+
+function clearPatron(){
+ S.patron=null;save();render();toast('Santo Patrono rimosso');
+}
+
+// --- NEW CALENDAR FROM DATE (PRESERVING HISTORY!) ---
+function openNewCalUI(){
+ NC={
+  names:[...S.names],
+  colors:S.names.map((n,i)=>safeCol(S.colors[n],PAL[i%PAL.length])),
+  start:todayS()
+ };
+ drawNewCalModal();
+}
+
+function syncNCInputs(){
+ NC.names=NC.names.map((_,i)=>($('ncn'+i)?$('ncn'+i).value:NC.names[i]));
+ NC.colors=NC.colors.map((_,i)=>($('ncc'+i)?safeCol($('ncc'+i).value,PAL[i%PAL.length]):NC.colors[i]));
+ if($('nc_sd')&&$('nc_sd').value)NC.start=$('nc_sd').value;
+}
+
+function ncMove(i,dir){
+ syncNCInputs();
+ const j=i+dir;if(j<0||j>=NC.names.length)return;
+ [NC.names[i],NC.names[j]]=[NC.names[j],NC.names[i]];
+ [NC.colors[i],NC.colors[j]]=[NC.colors[j],NC.colors[i]];
+ drawNewCalModal();
+}
+
+function ncAdd(){
+ syncNCInputs();
+ if(NC.names.length>=8)return alert('Massimo 8 guidatori');
+ NC.names.push('');
+ NC.colors.push(PAL[NC.names.length%PAL.length]);
+ drawNewCalModal();
+}
+
+function ncDel(i){
+ syncNCInputs();
+ if(NC.names.length<=2)return alert('Servono almeno 2 guidatori');
+ NC.names.splice(i,1);NC.colors.splice(i,1);
+ drawNewCalModal();
+}
+
+function ncUpd(i){
+ const c=safeCol($('ncc'+i).value,PAL[i%PAL.length]),n=$('ncn'+i).value;
+ $('nca'+i).style.background=c;$('nca'+i).textContent=ini(n);$('ncs'+i).style.background=c;
+ ncPrev();
+}
+
+function ncPrev(){
+ let h='';
+ for(let i=0;i<NC.names.length;i++){
+  const n=($('ncn'+i)||{}).value||'',c=safeCol(($('ncc'+i)||{}).value,PAL[i%PAL.length]);
+  h+=`<div class="it"><span class="av" style="--s:28px;background:${c}">${esc(ini(n))}</span><small>${esc(n||('Nome '+(i+1)))}</small></div><span class="ar">›</span>`;
+ }
+ if($('nc_ord'))$('nc_ord').innerHTML=h+'<span class="ar">↻</span>';
+}
+
+function drawNewCalModal(){
+ openDlg(`
+ <b style="font-size:18px">Nuovo calendario da una data</b>
+ <div class="sm" style="margin:6px 0 10px">Tutto lo storico passato, le note e i turni da restituire restano salvati. Dalla data scelta il giro riparte dal primo guidatore del nuovo ordine.</div>
+ <label class="lbl">Data di partenza del nuovo giro</label>
+ <input id="nc_sd" type="date" min="${todayS()}" value="${esc(NC.start)}">
+ <label class="lbl">Ordine dei guidatori (${NC.names.length})</label>
+ <div>
+  ${NC.names.map((n,i)=>`<div class="nm">
+   <span class="av" id="nca${i}" style="--s:38px;background:${NC.colors[i]}">${esc(ini(n))}</span>
+   <input id="ncn${i}" value="${esc(n)}" placeholder="Guidatore ${i+1}" oninput="ncUpd(${i})" autocapitalize="words" autocomplete="off">
+   <label class="sw" id="ncs${i}" style="width:36px;height:36px;background:${NC.colors[i]}"><input type="color" id="ncc${i}" value="${NC.colors[i]}" oninput="ncUpd(${i})"></label>
+   <button class="icb" onclick="ncMove(${i},-1)" ${i===0?'disabled':''} aria-label="Sposta su">↑</button>
+   <button class="icb" onclick="ncMove(${i},1)" ${i===NC.names.length-1?'disabled':''} aria-label="Sposta giù">↓</button>
+   <button class="icb del" onclick="ncDel(${i})" ${NC.names.length<=2?'disabled':''} aria-label="Rimuovi">×</button>
+  </div>`).join('')}
+ </div>
+ ${NC.names.length<8?`<button class="b s" onclick="ncAdd()">+ Aggiungi guidatore</button>`:''}
+ <div class="sm" style="margin-top:8px">Nuova rotazione</div>
+ <div class="ord" id="nc_ord"></div>
+ <button class="b" style="margin-top:14px" onclick="applyNewCal()">Genera nuovo calendario</button>
+ <button class="b s" onclick="closeDlg()">Annulla</button>`);
+ ncPrev();
+}
+
+function applyNewCal(){
+ syncNCInputs();
+ const sd=NC.start,today=todayS();
+ if(!isIso(sd))return alert('Scegli una data di partenza valida');
+ if(sd<today)return alert('La data di partenza deve essere oggi o futura per preservare lo storico.');
+ const names=NC.names.map(x=>x.trim());
+ if(names.length<2)return alert('Servono almeno 2 guidatori');
+ if(names.some(x=>!x))return alert('Compila il nome di tutti i guidatori');
+ if(new Set(names.map(x=>x.toLowerCase())).size<names.length)return alert('I nomi devono essere diversi');
+
+ // Freeze everything prior to sd so past (and any intermediate days before sd) stay intact!
+ freezeUntil(sd);
+ Object.keys(S.history).forEach(d=>{if(d>=sd)delete S.history[d]});
+
+ // Remove future overrides starting from sd (keep past history, notes, patron, open debts)
+ Object.keys(S.guests).forEach(d=>{if(d>=sd)delete S.guests[d]});
+ Object.keys(S.subs).forEach(d=>{if(d>=sd)delete S.subs[d]});
+ S.swaps=S.swaps.filter(sw=>sw.a<sd&&sw.b<sd);
+ // Remove future absences for drivers no longer in the team
+ const nameSet=new Set(names);
+ S.absences=S.absences.filter(a=>a.week<mon(sd)||nameSet.has(a.name));
+
+ // Update team and colors (keeping old colors for former drivers in S.history)
+ S.names=names;
+ names.forEach((n,i)=>{S.colors[n]=safeCol(NC.colors[i],PAL[i%PAL.length])});
+ S.start=sd;
+ S.startPos=0;
+
+ save();closeDlg();
+ tab='c';openW.clear();initOpen=0;window._sc=0;
+ render();toast(`Nuovo calendario attivo dal ${fmtShort(sd)}`);
+}
+
+// --- RENAME DRIVER & COLORS ---
 function setCol(i,v){
- S.colors[S.names[i]]=v;
+ const c=safeCol(v,PAL[i%PAL.length]);
+ S.colors[S.names[i]]=c;
  const a=$('sa'+i),s=$('ss'+i);
- if(a)a.style.background=v;if(s)s.style.background=v;
+ if(a)a.style.background=c;if(s)s.style.background=c;
  save();
 }
 
-function reset(){
- if(confirm('Cancellare tutto? Prima fai un backup JSON.')){
-  localStorage.removeItem(KEY);S=null;render();
+function renameDriverUI(i){
+ const oldN=S.names[i];
+ const nextN=prompt(`Rinomina "${oldN}" (aggiorna anche storico e promemoria):`,oldN);
+ if(nextN===null)return;
+ const trimmed=nextN.trim();
+ if(!trimmed||trimmed===oldN)return;
+ if(S.names.some((x,idx)=>idx!==i&&x.toLowerCase()===trimmed.toLowerCase()))return alert('Esiste già un guidatore con questo nome');
+
+ S.names[i]=trimmed;
+ S.colors[trimmed]=S.colors[oldN]||PAL[i%PAL.length];
+ Object.keys(S.history).forEach(d=>{
+  if(S.history[d].n===oldN)S.history[d].n=trimmed;
+  if(S.history[d].orig===oldN)S.history[d].orig=trimmed;
+ });
+ Object.keys(S.subs).forEach(d=>{
+  if(S.subs[d].n===oldN)S.subs[d].n=trimmed;
+  if(S.subs[d].orig===oldN)S.subs[d].orig=trimmed;
+ });
+ S.absences.forEach(a=>{
+  if(a.name===oldN){a.name=trimmed;a.id=a.week+'|'+trimmed}
+ });
+ S.debts.forEach(db=>{
+  if(db.from===oldN)db.from=trimmed;
+  if(db.to===oldN)db.to=trimmed;
+ });
+ save();render();toast(`Rinominato in ${trimmed}`);
+}
+
+// --- SHARE WEEK (WHATSAPP / CLIPBOARD) ---
+async function shareWeek(k){
+ const {ds,map}=buildAll();
+ const days=ds.filter(d=>mon(d)===k);
+ if(!days.length)return;
+ const lines=[`🚗 Turni Auto – Sett. ${wnum(k)} (${range(days[0],days[days.length-1])})`];
+ const abs=S.absences.filter(a=>a.week===k);
+ if(abs.length)lines.push(`⚠️ Assenti: ${abs.map(a=>a.name).join(', ')}`);
+ days.forEach(d=>{
+  const x=map.get(d);
+  let tag='';
+  if(x.type==='swap')tag=' (scambio)';
+  else if(x.type==='sub'&&x.orig)tag=` (al posto di ${x.orig})`;
+  else if(x.type==='repay'&&x.orig)tag=` (recupero per ${x.orig})`;
+  else if(x.g&&x.type==='guest')tag=' (ospite)';
+  if(S.extra.includes(d))tag+=' [extra]';
+  const nt=S.notes[d]?` — ${S.notes[d]}`:'';
+  lines.push(`• ${fmtShort(d)}: ${x.n}${tag}${nt}`);
+ });
+ const text=lines.join('\n');
+ try{
+  if(navigator.share){await navigator.share({title:'Turni Auto',text});return}
+ }catch(e){if(e.name==='AbortError')return}
+ try{
+  await navigator.clipboard.writeText(text);
+  toast('Settimana copiata! Incollala su WhatsApp');
+ }catch(e){
+  openDlg(`<b style="font-size:18px">Copia turni settimana</b><textarea rows="8" readonly onclick="this.select()">${esc(text)}</textarea><button class="b s" onclick="closeDlg()">Chiudi</button>`);
+ }
+}
+
+// --- NAV / UI HELPERS ---
+function show(t){tab=t;render();if(t!=='c')scrollTo(0,0)}
+function setStatRange(r){statRange=r;render()}
+function tw(k){openW.has(k)?openW.delete(k):openW.add(k);const e=$('w_'+k);if(e)e.classList.toggle('open')}
+function tp(){showPast=!showPast;const e=$('pg');if(e)e.classList.toggle('open')}
+
+function resetAll(){
+ if(confirm('Cancellare TUTTO compreso lo storico? Prima esporta un backup JSON.')){
+  try{localStorage.removeItem(KEY)}catch(e){}
+  S=null;tab='c';openW.clear();showPast=false;initOpen=0;window._sc=0;SV={n:[],c:[]};
+  render();toast('Tutti i dati sono stati cancellati');
  }
 }
 
@@ -537,110 +1270,278 @@ function navHtml(){
 function donut(o,keys){
  const tot=keys.reduce((s,k)=>s+(o[k]||0),0);if(!tot)return '';
  let acc=0,seg=[];
- keys.forEach(k=>{const v=o[k]||0;if(!v)return;const a=acc/tot*360;acc+=v;seg.push(`${col(k,!S.names.includes(k))} ${a}deg ${acc/tot*360}deg`)});
+ keys.forEach(k=>{
+  const v=o[k]||0;if(!v)return;
+  const a=acc/tot*360;acc+=v;
+  seg.push(`${col(k,k===GUEST_KEY)} ${a}deg ${acc/tot*360}deg`);
+ });
  return `<div class="donut" style="background:conic-gradient(${seg.join(',')})"><div><b>${tot}</b><small>giorni</small></div></div>`;
 }
 
-function rank(o,keys,next){
+function rank(o,keys,opts={}){
+ const {next,avg}=opts;
  const tot=keys.reduce((s,k)=>s+(o[k]||0),0)||1,mx=Math.max(1,...keys.map(k=>o[k]||0));
  return [...keys].sort((a,b)=>(o[b]||0)-(o[a]||0)).map(k=>{
-  const g=!S.names.includes(k),v=o[k]||0;
-  return `<div class="srow"><div class="l">${av(k,g,34)}<b>${esc(k)}</b><span>${v}</span><em>${Math.round(v/tot*100)}%</em></div><div class="bar"><i style="width:${v/mx*100}%;background:${col(k,g)}"></i></div>${next&&next[k]?`<div class="nx">Prossimo turno: ${next[k]}</div>`:''}</div>`;
+  const isG=k===GUEST_KEY,label=isG?'Ospiti':k,v=o[k]||0;
+  let deltaHtml='';
+  if(avg!=null&&!isG&&S.names.includes(k)){
+   const diff=Math.round((v-avg)*10)/10;
+   const cls=diff>0.4?'p':diff<-0.4?'m':'z';
+   const txt=diff>0?`+${diff}`:`${diff}`;
+   deltaHtml=`<span class="delta ${cls}" title="Differenza rispetto alla media">${txt}</span>`;
+  }
+  return `<div class="srow"><div class="l">${av(label,isG,34)}<b>${esc(label)}</b>${deltaHtml}<span>${v}</span><em>${Math.round(v/tot*100)}%</em></div><div class="bar"><i style="width:${v/mx*100}%;background:${col(k,isG)}"></i></div>${next&&next[k]?`<div class="nx">Prossimo turno: ${esc(next[k])}</div>`:''}</div>`;
  }).join('');
 }
 
+function badgeHtml(x,extra){
+ let h='';
+ if(x.type==='uncovered')h+='<span class="bd e">scoperto</span>';
+ else if(x.g&&x.type==='guest')h+='<span class="bd o">ospite</span>';
+ else if(x.g)h+='<span class="bd o">esterno</span>';
+ if(x.type==='swap')h+='<span class="bd t">scambio</span>';
+ if(x.type==='sub')h+='<span class="bd w">sostituzione</span>';
+ if(x.type==='repay')h+='<span class="bd k">recupero</span>';
+ if(extra)h+='<span class="bd e">extra</span>';
+ return h;
+}
+
+// --- MAIN RENDER ---
 function render(){
- const app=$('app');$('nav').style.display=S?'flex':'none';
+ const app=$('app');
+ $('nav').style.display=S?'flex':'none';
 
  if(!S){
-  app.innerHTML=`<div class="hero"><div class="wrap"><div class="logo">${appLogo()}<div><h1>Turni Auto</h1><div style="opacity:.9">Crea il calendario di chi guida</div></div></div></div></div>
+  app.innerHTML=`<div class="hero"><div class="wrap"><div class="logo">${appLogo()}<div><h1>Turni Auto</h1><div style="opacity:.92">Crea il calendario offline di chi guida</div></div></div></div></div>
   <div class="wrap">
-   <div class="card"><div class="step"><i>1</i><b>Quanti guidatori?</b></div><div class="seg">${[2,3,4,5].map(n=>`<button data-n="${n}" class="${n===setupN?'on':''}" onclick="setN(${n})">${n}</button>`).join('')}</div></div>
+   <div class="card"><div class="step"><i>1</i><b>Quanti guidatori?</b></div><div class="seg">${[2,3,4,5,6].map(n=>`<button data-n="${n}" class="${n===setupN?'on':''}" onclick="setN(${n})">${n}</button>`).join('')}</div></div>
    <div class="card"><div class="step"><i>2</i><b>Nomi e colori</b></div><div class="sm" style="margin-bottom:6px">Scrivi i nomi nell'ordine di guida.</div><div id="nm"></div><div class="sm" style="margin-top:14px">Ordine di rotazione</div><div class="ord" id="ord"></div></div>
    <div class="card"><div class="step"><i>3</i><b>Da quando parte?</b></div><input id="sd" type="date" value="${todayS()}"><div class="sm">Se scegli un festivo o un weekend, si parte dal primo giorno lavorativo utile.</div></div>
-   <button class="b" onclick="create()" style="font-size:17px;padding:16px">Genera calendario</button>
+   <button class="b" onclick="create()" style="font-size:17px;padding:15px">Genera calendario</button>
    <button class="b s" onclick="$('imf').click()">Ho già un backup: importalo</button>
   </div>`;
   drawNames();return;
  }
 
- ensure();prune();
- const {ds,q}=display();
+ freezePastIfNeeded();
+ lastDay=todayS();
+ const {ds,map}=buildAll();
  $('nav').innerHTML=navHtml();
 
  if(tab==='c'){
-  const today=todayS(),cw=mon(today),weeks=new Map();
-  ds.forEach((d,i)=>{const k=mon(d);if(!weeks.has(k))weeks.set(k,[]);weeks.get(k).push(i)});
+  const today=todayS(),cw=mon(today);
+  const pastAll=ds.filter(d=>d<today),futAll=ds.filter(d=>d>=today);
+  const calDs=[...pastAll.slice(-KEEP),...futAll];
 
-  const keys=[...weeks.keys()],past=keys.filter(k=>k<cw),next=keys.filter(k=>k>=cw);
-  if(!initOpen){openW.add(weeks.has(cw)?cw:next[0]);initOpen=1}
+  const weeks=new Map();
+  calDs.forEach(d=>{const k=mon(d);if(!weeks.has(k))weeks.set(k,[]);weeks.get(k).push(d)});
+  const keys=[...weeks.keys()],pastW=keys.filter(k=>k<cw),nextW=keys.filter(k=>k>=cw);
 
-  const ni=ds.findIndex(d=>d>=today),now=ni>=0?q[ni]:null;
-
-  const wkHtml=k=>{
-   const idx=weeks.get(k),first=ds[idx[0]],last=ds[idx[idx.length-1]];
-   const nc=idx.filter(i=>S.notes[ds[i]]).length,abs=S.absences.filter(a=>a.week===k);
-
-   let h=`<section class="wk ${openW.has(k)?'open':''} ${k===cw?'cur':''}" id="w_${k}">
-   <button class="wh" onclick="tw('${k}')"><div class="wt"><b>Settimana ${wnum(k)}${k===cw?' <span class="bd t">ORA</span>':''}</b><small>${range(first,last)}${nc?' · '+nc+(nc===1?' nota':' note'):''}${abs.length?' · '+abs.map(a=>esc(a.name)+' assente').join(', '):''}</small></div><div class="mini">${idx.map(i=>av(q[i].n,q[i].g,24)).join('')}</div>${CHEV}</button><div class="wb"><div class="wi">`;
-
-   idx.forEach(i=>{
-    const d=ds[i],x=q[i],dd=dt(d),extra=S.extra.includes(d);
-    h+=`<div class="dr ${d===today?'t':''} ${d<today?'pa':''}" onclick="edit(${i})"><div class="dd"><small>${dd.toLocaleDateString('it-IT',{weekday:'short'})}</small><b>${dd.getDate()}</b></div>${av(x.n,x.g,40)}<div class="dn"><b>${esc(x.n)}</b>${x.g?'<span class="bd o">ospite</span>':''}${extra?'<span class="bd e">extra</span>':''}${x.type==='swap'?'<span class="bd t">scambio</span>':''}${S.notes[d]?`<div class="nt">${esc(S.notes[d])}</div>`:''}</div></div>`;
-   });
-
-   return h+'</div></div></section>';
-  };
-
-  let h=`<div class="hero"><div class="wrap"><div class="hrow"><h1>Turni Auto</h1><button class="pill" onclick="addExtra()">+ Giorno extra</button></div>${now?`<div class="today">${av(now.n,now.g,46)}<div><small>${ds[ni]===today?'Oggi guida':'Prossimo turno · '+dt(ds[ni]).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})}</small><b>${esc(now.n)}</b></div></div>`:''}</div></div><div class="wrap">`;
-
-  if(past.length){
-   const n=past.reduce((s,k)=>s+weeks.get(k).length,0);
-   h+=`<section class="wk pg ${showPast?'open':''}" id="pg"><button class="wh" onclick="tp()"><div class="wt"><b>Giorni passati</b><small>${n} giorni · ${past.length} settimane (fino a 60 date)</small></div>${CHEV}</button><div class="wb"><div class="wi"><div class="pgi">${[...past].reverse().map(wkHtml).join('')}</div></div></div></section>`;
+  if(!initOpen){
+   const firstOpen=weeks.has(cw)?cw:nextW[0];
+   if(firstOpen)openW.add(firstOpen);
+   initOpen=1;
   }
 
-  let mm='';
-  next.forEach(k=>{
-   const m=dt(ds[weeks.get(k)[0]]).toLocaleDateString('it-IT',{month:'long',year:'numeric'});
-   if(m!==mm){mm=m;h+=`<div class="mh">${m}</div>`}
-   h+=wkHtml(k);
-  });
+  const nextDate=futAll[0]||null,now=nextDate?map.get(nextDate):null;
+  const debtsOpen=openDebts();
+
+  const wkHtml=k=>{
+   const days=weeks.get(k),first=days[0],last=days[days.length-1];
+   const nc=days.filter(d=>S.notes[d]).length,abs=S.absences.filter(a=>a.week===k);
+   let h=`<section class="wk ${openW.has(k)?'open':''} ${k===cw?'cur':''}" id="w_${k}">
+   <button class="wh" onclick="tw('${k}')"><div class="wt"><b>Settimana ${wnum(k)}${k===cw?' <span class="bd t">ORA</span>':''}</b><small>${range(first,last)}${nc?' · '+nc+(nc===1?' nota':' note'):''}${abs.length?' · '+abs.map(a=>esc(a.name)+' assente').join(', '):''}</small></div><div class="mini">${days.map(d=>{const x=map.get(d);return av(x.n,x.g,24)}).join('')}</div>${CHEV}</button><div class="wb"><div class="wi">`;
+
+   days.forEach(d=>{
+    const x=map.get(d),dd=dt(d),extra=S.extra.includes(d)||!!x.extra;
+    const subInfo=x.type==='sub'&&x.orig?`al posto di ${x.orig}`:(x.type==='repay'&&x.orig?`restituito a ${x.orig}`:'');
+    h+=`<button class="dr ${d===today?'t':''} ${d<today?'pa':''}" onclick="edit('${d}')"><div class="dd"><small>${dd.toLocaleDateString('it-IT',{weekday:'short'})}</small><b>${dd.getDate()}</b></div>${av(x.n,x.g,40)}<div class="dn"><b>${esc(x.n)}</b>${badgeHtml(x,extra)}${subInfo?`<div class="sub-info">${esc(subInfo)}</div>`:''}${S.notes[d]?`<div class="nt">${esc(S.notes[d])}</div>`:''}</div></button>`;
+   });
+
+   h+=`<div class="wf"><button class="wbtn" onclick="shareWeek('${k}')">Condividi settimana</button></div></div></div></section>`;
+   return h;
+  };
+
+  let h=`<div class="hero"><div class="wrap"><div class="hrow"><h1>Turni Auto</h1><button class="pill" onclick="calModUI('extra')">+ Extra / Chiusura</button></div>${now?`<div class="today">${av(now.n,now.g,46)}<div><small>${nextDate===today?'Oggi guida':'Prossimo turno · '+esc(fmtShort(nextDate))}</small><b>${esc(now.n)}</b></div></div>`:''}</div></div><div class="wrap">`;
+
+  if(debtsOpen.length){
+   h+=`<div class="debt-box"><h4>Turni da restituire (${debtsOpen.length})</h4>${debtsOpen.map(db=>`<div class="debt-item">${av(db.from,0,32)}<div class="di"><b>${esc(db.from)}</b> deve 1 giorno a <b>${esc(db.to)}</b><small>Dal ${esc(fmtShort(db.date))}${db.note?' · '+esc(db.note):''} — tocca un turno di ${esc(db.to)} per saldare</small></div><button class="b s smbtn" data-id="${esc(db.id)}" onclick="settleDebtManual(this.dataset.id)">Salda</button></div>`).join('')}</div>`;
+  }
+
+  if(pastW.length){
+   const n=pastW.reduce((s,k)=>s+weeks.get(k).length,0);
+   const totPast=pastAll.length;
+   h+=`<section class="wk pg ${showPast?'open':''}" id="pg"><button class="wh" onclick="tp()"><div class="wt"><b>Giorni passati</b><small>${n} giorni mostrati${totPast>n?' su '+totPast+' totali':''} · ${pastW.length} settimane</small></div>${CHEV}</button><div class="wb"><div class="wi"><div class="pgi">${[...pastW].reverse().map(wkHtml).join('')}</div></div></div></section>`;
+  }
+
+  if(!nextW.length){
+   h+=`<div class="card"><div class="empty">Nessun turno futuro in programma.</div></div>`;
+  }else{
+   let mm='';
+   nextW.forEach(k=>{
+    const m=dt(weeks.get(k)[0]).toLocaleDateString('it-IT',{month:'long',year:'numeric'});
+    if(m!==mm){mm=m;h+=`<div class="mh">${esc(m)}</div>`}
+    h+=wkHtml(k);
+   });
+  }
 
   app.innerHTML=h+'</div>';
   const cur=$('w_'+cw);
-  if(cur&&!window._sc){window._sc=1;setTimeout(()=>cur.scrollIntoView({block:'start'}),50)}
+  if(cur&&pastW.length&&!window._sc){window._sc=1;setTimeout(()=>cur.scrollIntoView({block:'start'}),50)}
  }
 
  else if(tab==='s'){
-  const t=todayS(),hist={},fut={},nx={};
-  ds.forEach((d,i)=>{
-   const k=q[i].g?'Ospiti':q[i].n;
-   if(d<t)hist[k]=(hist[k]||0)+1;
-   else{fut[k]=(fut[k]||0)+1;if(!nx[k])nx[k]=dt(d).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})}
+  const t=todayS(),nowD=dt(t);
+  let minPast='0000-00-00';
+  if(statRange==='m')minPast=t.slice(0,7)+'-01';
+  else if(statRange==='3m'){const x=new Date(nowD);x.setMonth(x.getMonth()-3);minPast=iso(x)}
+  else if(statRange==='y')minPast=t.slice(0,4)+'-01-01';
+
+  const hist={},fut={},nx={},absCount={};
+  ds.forEach(d=>{
+   const x=map.get(d);
+   if(x.type==='uncovered')return;
+   const k=x.g?GUEST_KEY:x.n;
+   if(d<t){
+    if(d>=minPast)hist[k]=(hist[k]||0)+1;
+   }else{
+    fut[k]=(fut[k]||0)+1;
+    if(!nx[k])nx[k]=fmtShort(d);
+   }
   });
+  const minAbsWeek=minPast==='0000-00-00'?'0000-00-00':mon(minPast);
+  S.absences.forEach(a=>{if(a.week>=minAbsWeek)absCount[a.name]=(absCount[a.name]||0)+1});
 
-  const hasHistGuests=!!(hist.Ospiti&&hist.Ospiti>0);
-  const hasFutGuests=!!(fut.Ospiti&&fut.Ospiti>0);
-  const histKeys=[...new Set([...S.names,...(hasHistGuests?['Ospiti']:[]),...Object.keys(hist)])];
-  const futKeys=[...new Set([...S.names,...(hasFutGuests?['Ospiti']:[]),...Object.keys(fut)])];
-  const past=Object.values(hist).reduce((s,v)=>s+v,0),future=Object.values(fut).reduce((s,v)=>s+v,0);
+  const histKeys=[...new Set([...S.names,...Object.keys(hist)])];
+  const futKeys=[...new Set([...S.names,...Object.keys(fut)])];
+  const pastTot=Object.values(hist).reduce((s,v)=>s+v,0);
+  const futTot=Object.values(fut).reduce((s,v)=>s+v,0);
+  const activeHistSum=S.names.reduce((s,n)=>s+(hist[n]||0),0);
+  const avgHist=S.names.length?activeHistSum/S.names.length:null;
+  const extraUp=ds.filter(d=>d>=t&&S.extra.includes(d)).length;
+  const openD=openDebts(),settD=settledDebts();
 
-  app.innerHTML=`<div class="wrap"><div class="ttl">Statistiche</div><div class="tiles"><div class="tile"><b>${past}</b><small>Giorni trascorsi</small></div><div class="tile"><b>${hist.Ospiti||0}</b><small>Ospiti nello storico</small></div><div class="tile"><b>${fut.Ospiti||0}</b><small>Ospiti in programma</small></div><div class="tile"><b>${S.extra.filter(d=>d>=t).length}</b><small>Giorni extra in arrivo</small></div></div><div class="card"><h3>Storico recente (${past} giorni)</h3>${past?`<div class="sbox">${donut(hist,histKeys)}<div class="rk">${rank(hist,histKeys)}</div></div>`:'<div class="empty">Non ci sono ancora giorni trascorsi.</div>'}</div><div class="card"><h3>Prossimi 6 mesi (${future} giorni)</h3><div class="sbox">${donut(fut,futKeys)}<div class="rk">${rank(fut,futKeys,nx)}</div></div></div></div>`;
+  app.innerHTML=`<div class="wrap">
+   <div class="ttl">Statistiche</div>
+   <div class="seg smseg">
+    <button class="${statRange==='m'?'on':''}" onclick="setStatRange('m')">Mese</button>
+    <button class="${statRange==='3m'?'on':''}" onclick="setStatRange('3m')">3 mesi</button>
+    <button class="${statRange==='y'?'on':''}" onclick="setStatRange('y')">Anno</button>
+    <button class="${statRange==='all'?'on':''}" onclick="setStatRange('all')">Tutto</button>
+   </div>
+   <div class="tiles">
+    <div class="tile"><b>${pastTot}</b><small>Giorni nello storico</small></div>
+    <div class="tile"><b>${openD.length}</b><small>Turni da restituire</small></div>
+    <div class="tile"><b>${hist[GUEST_KEY]||0}</b><small>Ospiti nel periodo</small></div>
+    <div class="tile"><b>${extraUp}</b><small>Giorni extra in arrivo</small></div>
+   </div>
+
+   <div class="card">
+    <h3>Storico guide (${pastTot} giorni · dal ${esc(fmtShort(S.since))})</h3>
+    ${pastTot?`<div class="sbox">${donut(hist,histKeys)}<div class="rk">${rank(hist,histKeys,{avg:avgHist})}</div></div><div class="sm" style="margin-top:8px">Il badge <b>+/-</b> indica lo scostamento rispetto alla media attuale del gruppo.</div>`:'<div class="empty">Nessun giorno trascorso nel periodo selezionato.</div>'}
+   </div>
+
+   <div class="card">
+    <h3>Turni da restituire (${openD.length} aperti)</h3>
+    ${openD.length?openD.map(db=>`<div class="nm">${av(db.from,0,34)}<div style="flex:1;min-width:0"><b>${esc(db.from)} → ${esc(db.to)}</b><div class="sm">Dal ${esc(fmtShort(db.date))}${db.note?' · '+esc(db.note):''}</div></div><button class="b s smbtn" data-id="${esc(db.id)}" onclick="settleDebtManual(this.dataset.id)">Salda</button></div>`).join(''):'<div class="sm">Tutti i turni sono in pari!</div>'}
+    ${settD.length?`<div class="sm" style="margin-top:12px;font-weight:700">Ultimi saldati</div>${settD.slice(-5).reverse().map(db=>`<div class="nm" style="opacity:.78">${av(db.from,0,28)}<div style="flex:1;min-width:0;font-size:13px">${esc(db.from)} → ${esc(db.to)} <span class="sm">(${db.settledManual?'saldato a mano':'restituito il '+esc(fmtShort(db.settledDate))})</span></div><button class="b s smbtn" data-id="${esc(db.id)}" onclick="reopenDebt(this.dataset.id)">Riapri</button></div>`).join('')}`:''}
+   </div>
+
+   <div class="card">
+    <h3>Prossimi 6 mesi (${futTot} giorni)</h3>
+    ${futTot?`<div class="sbox">${donut(fut,futKeys)}<div class="rk">${rank(fut,futKeys,{next:nx})}</div></div>`:'<div class="empty">Nessun giorno futuro in programma.</div>'}
+   </div>
+
+   ${Object.keys(absCount).length?`<div class="card"><h3>Settimane di assenza nel periodo</h3>${Object.entries(absCount).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<div class="nm">${av(n,0,30)}<b>${esc(n)}</b><span>${c} ${c===1?'settimana':'settimane'}</span></div>`).join('')}</div>`:''}
+  </div>`;
  }
 
  else{
-  app.innerHTML=`<div class="wrap"><div class="ttl">Impostazioni</div><div class="sm" style="margin:-8px 4px 16px">Turni Auto · Versione ${APP_VERSION}</div>
-  <div class="card"><h3>Colori dei guidatori</h3>${S.names.map((n,i)=>`<div class="nm"><span class="av" id="sa${i}" style="--s:40px;background:${S.colors[n]}">${esc(ini(n))}</span><b>${esc(n)}</b><label class="sw" id="ss${i}" style="background:${S.colors[n]}"><input type="color" value="${S.colors[n]}" oninput="setCol(${i},this.value)"></label></div>`).join('')}</div>
-  <div class="card"><h3>Assenze programmate</h3>${S.absences.length?S.absences.map(a=>`<div class="nm"><span class="av" style="--s:36px;background:${S.colors[a.name]||GC}">${esc(ini(a.name))}</span><div style="flex:1"><b>${esc(a.name)}</b><div class="sm">${range(a.week,weekDates(a.week)[6])}<br>${esc(a.note)}</div></div><button class="b x" style="width:auto;margin:0;padding:9px 12px" data-id="${esc(a.id)}" onclick="undoAbsence(this.dataset.id)">Annulla</button></div>`).join(''):'<div class="sm">Nessuna assenza programmata.</div>'}</div>
-  <div class="card"><h3>Backup</h3><div class="sm">Ultimo backup: ${S.lb?dt(S.lb).toLocaleDateString('it-IT'):'mai'}</div><button class="b" onclick="exp()">Esporta backup</button><button class="b s" onclick="$('imf').click()">Importa backup</button></div>
-  <div class="card"><h3>Zona pericolosa</h3><button class="b x" onclick="reset()">Cancella tutto e ricomincia</button></div></div>`;
+  const cw=mon(todayS()),today=todayS();
+  const futAbs=S.absences.filter(a=>a.week>=cw);
+  const pastAbs=S.absences.filter(a=>a.week<cw);
+  const futClosed=S.removed.filter(d=>d>=today);
+  const pat=S.patron;
+
+  app.innerHTML=`<div class="wrap">
+   <div class="ttl">Impostazioni</div>
+   <div class="sm" style="margin:-8px 4px 16px">Turni Auto · Versione ${APP_VERSION} · 100% Offline</div>
+
+   <div class="card">
+    <h3>Nuovo calendario da una data</h3>
+    <div class="sm" style="margin-bottom:10px">Cambia ordine, aggiungi o rimuovi guidatori a partire da una data futura <b>senza perdere lo storico passato</b>.</div>
+    <button class="b" onclick="openNewCalUI()">Genera nuovo calendario da una data</button>
+   </div>
+
+   <div class="card">
+    <h3>Guidatori attuali (colori e nomi)</h3>
+    ${S.names.map((n,i)=>`<div class="nm"><span class="av" id="sa${i}" style="--s:38px;background:${col(n,0)}">${esc(ini(n))}</span><b>${esc(n)}</b><button class="b s smbtn" onclick="renameDriverUI(${i})">Rinomina</button><label class="sw" id="ss${i}" style="background:${col(n,0)}"><input type="color" value="${col(n,0)}" oninput="setCol(${i},this.value)"></label></div>`).join('')}
+   </div>
+
+   <div class="card">
+    <h3>Festa del Santo Patrono</h3>
+    <div class="sm" style="margin-bottom:8px">Giorno festivo locale ricorrente ogni anno (escluso automaticamente dai turni).</div>
+    <div class="row2">
+     <div><label class="lbl">Giorno (1-31)</label><input id="pat_d" type="number" min="1" max="31" value="${pat?pat.d:''}" placeholder="Es. 7"></div>
+     <div><label class="lbl">Mese (1-12)</label><input id="pat_m" type="number" min="1" max="12" value="${pat?pat.m:''}" placeholder="Es. 12"></div>
+    </div>
+    <input id="pat_n" value="${pat?esc(pat.name):''}" placeholder="Nome (es. Sant'Ambrogio)">
+    <div class="row2">
+     <button class="b" onclick="savePatron()">Salva Patrono</button>
+     ${pat?`<button class="b s" onclick="clearPatron()">Rimuovi</button>`:'<div></div>'}
+    </div>
+   </div>
+
+   <div class="card">
+    <h3>Giorni chiusi / Ponti futuri (${futClosed.length})</h3>
+    ${futClosed.length?`<div class="chip-list">${futClosed.map(d=>`<span class="chip">${esc(fmtShort(d))} <button onclick="restoreDay('${d}')">Ripristina</button></span>`).join('')}</div>`:'<div class="sm">Nessun giorno chiuso in programma.</div>'}
+   </div>
+
+   <div class="card">
+    <h3>Assenze in corso e future (${futAbs.length})</h3>
+    ${futAbs.length?futAbs.map(a=>`<div class="nm">${av(a.name,0,34)}<div style="flex:1;min-width:0"><b>${esc(a.name)}</b><div class="sm">${esc(range(a.week,addDays(a.week,4)))} · ${esc(a.note)}</div></div><button class="b x smbtn" data-id="${esc(a.id)}" onclick="undoAbsence(this.dataset.id)">Annulla</button></div>`).join(''):'<div class="sm">Nessuna assenza programmata.</div>'}
+    ${pastAbs.length?`<div class="sm" style="margin-top:12px">Assenze passate registrate: <b>${pastAbs.length}</b> (archiviate nello storico).</div>`:''}
+   </div>
+
+   <div class="card">
+    <h3>Backup offline (JSON)</h3>
+    <div class="sm" style="margin-bottom:6px">Ultimo backup: <b>${S.lb?dt(S.lb).toLocaleDateString('it-IT'):'mai'}</b> · Storico salvato: <b>${Object.keys(S.history).length}</b> giorni.</div>
+    <button class="b" onclick="exp()">Esporta backup</button>
+    <button class="b s" onclick="$('imf').click()">Importa backup</button>
+   </div>
+
+   <div class="card">
+    <h3>Zona pericolosa</h3>
+    <div class="sm" style="margin-bottom:6px">Cancella definitivamente anche tutto lo storico.</div>
+    <button class="b x" onclick="resetAll()">Cancella tutto e ricomincia</button>
+   </div>
+  </div>`;
  }
 }
 
-if(S){ensure();prune()}
+// Init
+if(S){
+ try{ensure();freezePastIfNeeded()}
+ catch(e){console.error('Errore migrazione dati:',e);S=null}
+}
 render();
 
-$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+// Backdrop click only (ignore clicks inside modal content/padding)
+$('dlg').addEventListener('click',e=>{
+ const r=$('dlg').getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDlg();
+});
+
+// Auto-refresh on new day when PWA returns from background
+function checkDayChange(){
+ if(S&&todayS()!==lastDay){
+  freezePastIfNeeded();
+  render();
+ }
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDayChange()});
+window.addEventListener('focus',checkDayChange);
+
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js');
 </script>
