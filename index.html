@@ -111,7 +111,7 @@ dialog::backdrop{background:rgba(10,20,40,.58);backdrop-filter:blur(3px)}
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const KEY='turniAuto3',KEEP=60,APP_VERSION='1.03',SCHEMA_V=20,GUEST_KEY='__GUESTS__';
+const KEY='turniAuto3',KEEP=60,APP_VERSION='1.05',SCHEMA_V=20,GUEST_KEY='__GUESTS__';
 const PAL=['#ef4444','#3b82f6','#10b981','#f59e0b','#8b5cf6','#ec4899','#14b8a6','#f97316'],GC='#64748b';
 const $=id=>document.getElementById(id);
 const ISO_RE=/^\d{4}-\d{2}-\d{2}$/,HEX_RE=/^#[0-9a-f]{6}$/i;
@@ -323,8 +323,14 @@ function migrateData(raw){
    settledDate:isIso(x.settledDate)?x.settledDate:null,
    settledManual:!!x.settledManual
   })):[];
+  const anchors={};
+  if(raw.anchors&&typeof raw.anchors==='object'){
+   Object.keys(raw.anchors).forEach(d=>{
+    if(isIso(d)&&typeof raw.anchors[d]==='string'&&raw.anchors[d].trim())anchors[d]=raw.anchors[d].trim();
+   });
+  }
   const startPos=Number.isInteger(raw.startPos)?((raw.startPos%uniqNames.length)+uniqNames.length)%uniqNames.length:0;
-  return {v:SCHEMA_V,names:uniqNames,colors,start:startRaw,since:sinceRaw,startPos,history,notes,extra,removed,patron,absences:cleanAbs,guests,swaps,subs,debts,lb};
+  return {v:SCHEMA_V,names:uniqNames,colors,start:startRaw,since:sinceRaw,startPos,history,notes,extra,removed,patron,absences:cleanAbs,guests,swaps,subs,anchors,debts,lb};
  }
 
  // Migrate from legacy v18 format (keep S.start unlocked so recent history can still be edited/reconstructed)
@@ -339,7 +345,7 @@ function migrateData(raw){
   else subs[d]={n:ov.n.trim(),g:ov.g?1:0,type:ov.type==='swap'?'manual':String(ov.type||'manual')};
  });
 
- return {v:SCHEMA_V,names:uniqNames,colors,start:startRaw,since:sinceRaw,startPos:0,history,notes,extra,removed,patron,absences:cleanAbs,guests,swaps:[],subs,debts:[],lb};
+ return {v:SCHEMA_V,names:uniqNames,colors,start:startRaw,since:sinceRaw,startPos:0,history,notes,extra,removed,patron,absences:cleanAbs,guests,swaps:[],subs,anchors:{},debts:[],lb};
 }
 
 function ensure(){
@@ -355,6 +361,7 @@ function ensure(){
  S.guests=S.guests||{};
  S.swaps=Array.isArray(S.swaps)?S.swaps:[];
  S.subs=S.subs||{};
+ S.anchors=S.anchors||{};
  S.debts=Array.isArray(S.debts)?S.debts:[];
  S.start=isIso(S.start)?S.start:todayS();
  S.since=isIso(S.since)?S.since:S.start;
@@ -369,8 +376,13 @@ function computeActive(endIso){
  let pos=S.startPos||0;
  const nLen=S.names.length;
 
- // Pass 1: base rotation + guests (pausing pos) + weekly absences
+ // Pass 1: base rotation + anchors (re-align) + guests (pausing pos) + weekly absences
  for(const d of dates){
+  let anchored=0;
+  if(S.anchors&&S.anchors[d]){
+   const ai=S.names.indexOf(S.anchors[d]);
+   if(ai>=0){pos=ai;anchored=1}
+  }
   if(S.guests[d]){
    baseMap.set(d,{n:S.guests[d].n,g:1,type:'guest',baseN:null});
    continue;
@@ -387,7 +399,7 @@ function computeActive(endIso){
    pos=(pos+1)%nLen;
    safe++;
   }while(abs.has(who)&&safe<=nLen);
-  baseMap.set(d,{n:who,g:0,type:'normal',baseN:who});
+  baseMap.set(d,{n:who,g:0,type:'normal',baseN:who,anchor:anchored});
  }
 
  // Pass 2: substitutions / repayments / manual overrides (do NOT alter pos)
@@ -469,6 +481,7 @@ function freezeUntil(upToDate){
   S.history[d]=rec;
   delete S.guests[d];
   delete S.subs[d];
+  delete S.anchors[d];
  }
 
  S.swaps=remainingSwaps;
@@ -492,7 +505,7 @@ function unlockPastUI(){
  const defDriver=defEntry&&S.names.includes(defEntry.n)?defEntry.n:S.names[0];
  openDlg(`
  <b style="font-size:18px">Sblocca storico per ricostruire</b>
- <div class="sm" style="margin:6px 0 10px">Sblocca il ricalcolo a partire da una data passata così puoi inserire ospiti, scambi, assenze o giorni chiusi nell'ultimo mese mantenendo l'ordine corretto fino a oggi.</div>
+ <div class="sm" style="margin:6px 0 10px">Sblocca il ricalcolo a partire da una data passata così puoi inserire ospiti, scambi, assenze o giorni saltati nell'ultimo mese mantenendo l'ordine corretto fino a oggi.</div>
  <label class="lbl">Sblocca a partire dal</label>
  <input id="ul_d" type="date" min="${esc(hKeys[0])}" max="${esc(hKeys[hKeys.length-1])}" value="${esc(defDate)}" onchange="syncUnlockDriver()">
  <label class="lbl">Chi iniziava a guidare quel giorno?</label>
@@ -555,6 +568,7 @@ function clearDayOverrides(d){
  }
  delete S.guests[d];
  delete S.subs[d];
+ delete S.anchors[d];
  S.swaps=S.swaps.filter(sw=>sw.a!==d&&sw.b!==d);
 }
 
@@ -625,7 +639,7 @@ function create(){
  const sd=$('sd').value;
  if(!isIso(sd))return alert('Scegli la data di partenza');
 
- S={v:SCHEMA_V,names,colors,start:sd,since:sd,startPos:0,history:{},notes:{},extra:[],removed:[],patron:null,absences:[],guests:{},swaps:[],subs:{},debts:[],lb:null};
+ S={v:SCHEMA_V,names,colors,start:sd,since:sd,startPos:0,history:{},notes:{},extra:[],removed:[],patron:null,absences:[],guests:{},swaps:[],subs:{},anchors:{},debts:[],lb:null};
  ensure();
  save();
  tab='c';openW.clear();showPast=false;initOpen=0;window._sc=0;
@@ -699,6 +713,7 @@ function edit(d){
  const inHist=!!x.frozen;
  const hasGuest=!!S.guests[d];
  const hasSub=!!S.subs[d];
+ const hasAnchor=!!(S.anchors&&S.anchors[d]);
  const swapObj=S.swaps.find(sw=>sw.a===d||sw.b===d);
  const weekAbsences=S.absences.filter(a=>a.week===mon(d));
  const canRepay=openDebts().filter(db=>db.to===x.n);
@@ -713,6 +728,8 @@ function edit(d){
  }else if(hasSub||isHistSub){
   const lbl=x.type==='sub'?'Annulla sostituzione (e chiudi debito)':x.type==='repay'?'Annulla recupero (riapre debito)':'Ripristina turno automatico';
   resetBtn=`<button class="b s" onclick="resetDay('${d}')">${lbl}</button>`;
+ }else if(hasAnchor){
+  resetBtn=`<button class="b s" onclick="resetDay('${d}')">Annulla riallineamento giro</button>`;
  }
 
  const repayBtns=canRepay.map(db=>
@@ -725,10 +742,11 @@ function edit(d){
   <div>
    <b style="font-size:18px;text-transform:capitalize">${esc(fmtLong(d))}</b>
    ${extra?'<div class="sm">Giorno lavorativo extra</div>':''}
+   ${hasAnchor?'<div class="sm">Giro riallineato a partire da questo giorno</div>':''}
    ${x.type==='sub'&&x.orig?`<div class="sm">Sostituzione al posto di <b>${esc(x.orig)}</b></div>`:''}
    ${x.type==='repay'&&x.orig?`<div class="sm">Recupero restituito a <b>${esc(x.orig)}</b></div>`:''}
    ${x.type==='swap'&&x.swapWith?`<div class="sm">Scambiato con ${esc(fmtShort(x.swapWith))}</div>`:''}
-   ${inHist?'<div class="sm">Storico bloccato (per ricalcolare da qui usa "Sblocca storico" in Impostazioni)</div>':(past?'<div class="sm">Giorno passato modificabile: ospiti, assenze e chiusure aggiornano l\'ordine fino a oggi</div>':'')}
+   ${inHist?'<div class="sm">Storico bloccato (per ricalcolare da qui usa "Sblocca storico" in Impostazioni)</div>':(past?'<div class="sm">Giorno passato modificabile: ospiti, assenze e giorni saltati aggiornano l\'ordine fino a oggi</div>':'')}
   </div>
  </div>
 
@@ -740,7 +758,8 @@ function edit(d){
   <button class="b s" onclick="guestUI('${d}')">Inserisci ospite</button>
   ${x.n!=='Nessuno'&&!x.g&&x.type!=='sub'&&x.type!=='repay'?`<button class="b w" onclick="subUI('${d}')">Sostituzione (da ridare)</button>`:`<button class="b s" disabled style="opacity:.45">Sostituzione (da ridare)</button>`}
   <button class="b s" onclick="absenceUI('${d}')">Assenza sett.</button>
- </div>`:(x.n!=='Nessuno'&&!x.g&&x.type!=='sub'&&x.type!=='repay'?`<button class="b w" onclick="subUI('${d}')">Sostituzione (giorno da ridare)</button>`:'')}
+ </div>
+ <button class="b s" onclick="anchorUI('${d}')">Riallinea giro da qui</button>`:(x.n!=='Nessuno'&&!x.g&&x.type!=='sub'&&x.type!=='repay'?`<button class="b w" onclick="subUI('${d}')">Sostituzione (giorno da ridare)</button>`:'')}
 
  ${!inHist?weekAbsences.map(a=>`<button class="b s" data-id="${esc(a.id)}" onclick="undoAbsence(this.dataset.id)">Annulla assenza di ${esc(a.name)}</button>`).join(''):''}
 
@@ -751,7 +770,7 @@ function edit(d){
  <textarea id="et" rows="2" placeholder="Es. auto dal meccanico, orario diverso...">${esc(S.notes[d]||'')}</textarea>
  <button class="b" onclick="saveDay('${d}')">Salva modifiche (questo giorno)</button>
 
- ${!inHist?(extra?`<button class="b x" onclick="removeExtra('${d}')">Rimuovi giorno extra</button>`:`<button class="b x" onclick="removeDay('${d}')">Chiudi / Rimuovi questo giorno</button>`):(!past?`<button class="b x" onclick="removeDay('${d}')">Chiudi / Rimuovi questo giorno</button>`:'')}
+ ${!inHist?(extra?`<button class="b x" onclick="removeExtra('${d}')">Rimuovi giorno extra</button>`:`<button class="b x" onclick="removeDay('${d}')">Salta questo giorno</button>`):(!past?`<button class="b x" onclick="removeDay('${d}')">Salta questo giorno</button>`:'')}
  <button class="b s" onclick="closeDlg()">Chiudi</button>`);
 }
 
@@ -923,6 +942,42 @@ function addGuest(d){
  save();closeDlg();render();toast('Ospite inserito');
 }
 
+// --- RE-ALIGN ROTATION FROM A SPECIFIC DAY ---
+function anchorUI(d){
+ const {map}=buildAll(),cur=map.get(d);
+ const defDriver=(S.anchors&&S.anchors[d])||(cur&&S.names.includes(cur.n)?cur.n:S.names[0]);
+ openDlg(`
+ <b style="font-size:18px">Riallinea giro da qui</b>
+ <div class="sm" style="margin:6px 0 10px">Scegli chi guida <b>${esc(fmtLong(d))}</b>: da questo giorno in avanti la rotazione riprenderà in ordine da questa persona, lasciando intatti tutti i giorni precedenti.</div>
+ <label class="lbl">Chi guida ${esc(fmtShort(d))}?</label>
+ <select id="anc_who" onchange="ancPrev()">${S.names.map(n=>`<option value="${esc(n)}"${n===defDriver?' selected':''}>${esc(n)}</option>`).join('')}</select>
+ <div class="sm" style="margin-top:8px">Ordine che ripartirà da questo giorno</div>
+ <div class="ord" id="anc_ord"></div>
+ <button class="b" style="margin-top:14px" onclick="doAnchor('${d}')">Riallinea da questo giorno</button>
+ <button class="b s" onclick="edit('${d}')">Indietro</button>`);
+ ancPrev();
+}
+
+function ancPrev(){
+ const who=$('anc_who')&&$('anc_who').value;
+ const idx=Math.max(0,S.names.indexOf(who));
+ let h='';
+ for(let k=0;k<S.names.length;k++){
+  const n=S.names[(idx+k)%S.names.length];
+  h+=`<div class="it">${av(n,0,28)}<small>${esc(n)}</small></div><span class="ar">›</span>`;
+ }
+ if($('anc_ord'))$('anc_ord').innerHTML=h+'<span class="ar">↻</span>';
+}
+
+function doAnchor(d){
+ const who=$('anc_who').value;
+ if(!S.names.includes(who))return;
+ if(activeAbsences(d).includes(who))return alert(`${who} risulta assente in questa settimana. Annulla prima l'assenza o scegli un altro guidatore.`);
+ clearDayOverrides(d);
+ S.anchors[d]=who;
+ save();closeDlg();render();toast(`Giro riallineato da ${who} (${fmtShort(d)})`);
+}
+
 // --- WEEKLY ABSENCES (1 OR MORE FULL WEEKS) ---
 function absenceUI(d){
  const {map}=buildAll(),cur=map.get(d),w=mon(d);
@@ -961,7 +1016,7 @@ function addAbsence(startWeek){
   const existing=new Set(S.absences.filter(a=>a.week===wk).map(a=>a.name));
   existing.add(name);
   if(existing.size>=S.names.length){
-   return alert(`Nella settimana del ${range(wk,addDays(wk,4))} risulterebbero assenti tutti i guidatori. Se non lavora nessuno, usa "Chiudi giorni / Ponte".`);
+   return alert(`Nella settimana del ${range(wk,addDays(wk,4))} risulterebbero assenti tutti i guidatori. Se non lavora nessuno, usa "Salta giorno".`);
   }
  }
 
@@ -992,7 +1047,7 @@ function calModUI(mode='extra'){
  <b style="font-size:18px">Modifica calendario</b>
  <div class="seg smseg">
   <button class="${mode==='extra'?'on':''}" onclick="calModUI('extra')">+ Giorno extra</button>
-  <button class="${mode==='close'?'on':''}" onclick="calModUI('close')">Chiudi / Ponte</button>
+  <button class="${mode==='close'?'on':''}" onclick="calModUI('close')">Salta giorno</button>
  </div>
  ${mode==='extra'?`
   <div class="sm" style="margin:6px 0 10px">Aggiunge un sabato, una domenica o una festività come giorno lavorativo nel giro normale (anche nel periodo recente sbloccato dal ${esc(fmtShort(S.start))}).</div>
@@ -1000,12 +1055,12 @@ function calModUI(mode='extra'){
   <input id="xd" type="date" min="${esc(S.start)}">
   <button class="b" onclick="doExtra()">Aggiungi giorno extra</button>
  `:`
-  <div class="sm" style="margin:6px 0 10px">Segna uno o più giorni come non lavorativi (ponte, ferie aziendali, chiusura). I turni slittano al primo giorno lavorativo successivo.</div>
+  <div class="sm" style="margin:6px 0 10px">Salta uno o più giorni (ponte, ferie aziendali, festività locale). I turni slittano al primo giorno lavorativo successivo.</div>
   <div class="row2">
    <div><label class="lbl">Dal</label><input id="cd1" type="date" min="${esc(S.start)}" value="${todayS()}"></div>
    <div><label class="lbl">Al (opzionale)</label><input id="cd2" type="date" min="${esc(S.start)}"></div>
   </div>
-  <button class="b x" onclick="doCloseRange()">Segna come giorni chiusi</button>
+  <button class="b x" onclick="doCloseRange()">Salta giorno/i</button>
  `}
  <button class="b s" onclick="closeDlg()">Annulla</button>`);
 }
@@ -1027,7 +1082,7 @@ function doExtra(){
 function doCloseRange(){
  const d1=$('cd1').value,d2=$('cd2').value||d1;
  if(!isIso(d1)||!isIso(d2))return alert('Date non valide');
- if(d1<S.start)return alert(`Puoi chiudere solo giorni dal ${fmtShort(S.start)} in avanti`);
+ if(d1<S.start)return alert(`Puoi saltare solo giorni dal ${fmtShort(S.start)} in avanti`);
  if(d2<d1)return alert('La data di fine deve essere uguale o successiva a quella di inizio');
  let cur=d1,count=0,guard=0;
  while(cur<=d2&&guard<366){
@@ -1043,7 +1098,7 @@ function doCloseRange(){
  }
  if(!count)return alert('Nessun giorno lavorativo presente in questo intervallo');
  S.removed.sort();
- save();closeDlg();render();toast(count===1?'Giorno chiuso':`${count} giorni chiusi`);
+ save();closeDlg();render();toast(count===1?'Giorno saltato':`${count} giorni saltati`);
 }
 
 function removeExtra(d){
@@ -1056,14 +1111,14 @@ function removeExtra(d){
 
 function removeDay(d){
  if(d<S.start&&d<todayS())return alert('Questo giorno fa parte dello storico bloccato.');
- const msg=d<todayS()?'Chiudere questo giorno passato? L\'ordine dei giorni successivi verrà ricalcolato fino a oggi.':'Chiudere questo giorno? I turni successivi slitteranno come se non si lavorasse.';
+ const msg=d<todayS()?'Saltare questo giorno passato? L\'ordine dei giorni successivi verrà ricalcolato fino a oggi.':'Saltare questo giorno? I turni successivi slitteranno al prossimo giorno lavorativo.';
  if(!confirm(msg))return;
  if(S.extra.includes(d))S.extra=S.extra.filter(x=>x!==d);
  else if(!S.removed.includes(d)){S.removed.push(d);S.removed.sort()}
  clearDayOverrides(d);
  if(d<S.start&&S.history[d])delete S.history[d];
  delete S.notes[d];
- save();closeDlg();render();toast('Giorno chiuso (ripristinabile in Impostazioni)');
+ save();closeDlg();render();toast('Giorno saltato (ripristinabile in Impostazioni)');
 }
 
 function restoreDay(d){
@@ -1179,6 +1234,7 @@ function applyNewCal(){
  // Remove future overrides starting from sd (keep past history, notes, patron, open debts)
  Object.keys(S.guests).forEach(d=>{if(d>=sd)delete S.guests[d]});
  Object.keys(S.subs).forEach(d=>{if(d>=sd)delete S.subs[d]});
+ Object.keys(S.anchors).forEach(d=>{if(d>=sd)delete S.anchors[d]});
  S.swaps=S.swaps.filter(sw=>sw.a<sd&&sw.b<sd);
  // Remove future absences for drivers no longer in the team
  const nameSet=new Set(names);
@@ -1221,6 +1277,9 @@ function renameDriverUI(i){
  Object.keys(S.subs).forEach(d=>{
   if(S.subs[d].n===oldN)S.subs[d].n=trimmed;
   if(S.subs[d].orig===oldN)S.subs[d].orig=trimmed;
+ });
+ Object.keys(S.anchors).forEach(d=>{
+  if(S.anchors[d]===oldN)S.anchors[d]=trimmed;
  });
  S.absences.forEach(a=>{
   if(a.name===oldN){a.name=trimmed;a.id=a.week+'|'+trimmed}
@@ -1317,6 +1376,7 @@ function badgeHtml(x,extra){
  if(x.type==='swap')h+='<span class="bd t">scambio</span>';
  if(x.type==='sub')h+='<span class="bd w">sostituzione</span>';
  if(x.type==='repay')h+='<span class="bd k">recupero</span>';
+ if(x.anchor&&x.type==='normal')h+='<span class="bd t">riallineato</span>';
  if(extra)h+='<span class="bd e">extra</span>';
  return h;
 }
@@ -1377,7 +1437,7 @@ function render(){
    return h;
   };
 
-  let h=`<div class="hero"><div class="wrap"><div class="hrow"><h1>Turni Auto</h1><button class="pill" onclick="calModUI('extra')">+ Extra / Chiusura</button></div>${now?`<div class="today">${av(now.n,now.g,46)}<div><small>${nextDate===today?'Oggi guida':'Prossimo turno · '+esc(fmtShort(nextDate))}</small><b>${esc(now.n)}</b></div></div>`:''}</div></div><div class="wrap">`;
+  let h=`<div class="hero"><div class="wrap"><div class="hrow"><h1>Turni Auto</h1></div>${now?`<div class="today">${av(now.n,now.g,46)}<div><small>${nextDate===today?'Oggi guida':'Prossimo turno · '+esc(fmtShort(nextDate))}</small><b>${esc(now.n)}</b></div></div>`:''}</div></div><div class="wrap">`;
 
   if(debtsOpen.length){
    h+=`<div class="debt-box"><h4>Turni da restituire (${debtsOpen.length})</h4>${debtsOpen.map(db=>`<div class="debt-item">${av(db.from,0,32)}<div class="di"><b>${esc(db.from)}</b> deve 1 giorno a <b>${esc(db.to)}</b><small>Dal ${esc(fmtShort(db.date))}${db.note?' · '+esc(db.note):''} — tocca un turno di ${esc(db.to)} per saldare</small></div><button class="b s smbtn" data-id="${esc(db.id)}" onclick="settleDebtManual(this.dataset.id)">Salda</button></div>`).join('')}</div>`;
@@ -1493,14 +1553,14 @@ function render(){
    </div>
 
    <div class="card">
-    <h3>Giorni extra e chiusure / Ponti</h3>
-    <div class="sm" style="margin-bottom:8px">Aggiungi un weekend/festivo lavorativo oppure chiudi singoli giorni o periodi (ponti, ferie aziendali).</div>
+    <h3>Giorni extra e giorni saltati</h3>
+    <div class="sm" style="margin-bottom:8px">Aggiungi un weekend/festivo lavorativo oppure salta singoli giorni o periodi (ponti, ferie aziendali).</div>
     <div class="row2">
      <button class="b" onclick="calModUI('extra')">+ Giorno extra</button>
-     <button class="b x" onclick="calModUI('close')">Chiudi / Ponte</button>
+     <button class="b x" onclick="calModUI('close')">Salta giorno</button>
     </div>
     ${actExtra.length?`<div class="lbl">Giorni extra (${actExtra.length})</div><div class="chip-list">${actExtra.map(d=>`<span class="chip">${esc(fmtShort(d))} <button onclick="removeExtra('${d}')">Rimuovi</button></span>`).join('')}</div>`:''}
-    ${actClosed.length?`<div class="lbl">Giorni chiusi / Ponti (${actClosed.length})</div><div class="chip-list">${actClosed.map(d=>`<span class="chip">${esc(fmtShort(d))} <button onclick="restoreDay('${d}')">Ripristina</button></span>`).join('')}</div>`:'<div class="sm" style="margin-top:6px">Nessun giorno chiuso nel ciclo attivo.</div>'}
+    ${actClosed.length?`<div class="lbl">Giorni saltati (${actClosed.length})</div><div class="chip-list">${actClosed.map(d=>`<span class="chip">${esc(fmtShort(d))} <button onclick="restoreDay('${d}')">Ripristina</button></span>`).join('')}</div>`:'<div class="sm" style="margin-top:6px">Nessun giorno saltato nel ciclo attivo.</div>'}
    </div>
 
    <div class="card">
@@ -1551,8 +1611,9 @@ if(S){
 }
 render();
 
-// Backdrop click only (ignore clicks inside modal content/padding)
+// Backdrop click only (ignore clicks originating inside modal content/buttons)
 $('dlg').addEventListener('click',e=>{
+ if(e.target!==$('dlg'))return;
  const r=$('dlg').getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDlg();
 });
