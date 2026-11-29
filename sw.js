@@ -1,4 +1,4 @@
-const C='turni-1.05';
+const C='turni-1.06';
 
 const F=[
   './',
